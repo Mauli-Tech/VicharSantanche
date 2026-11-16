@@ -37,7 +37,8 @@ $night-accent: #c9a46c;
       border-left: 4px solid $accent-color;
       background: $parchment-light;
 
-      .shlok {
+      .shlok,
+      .ovi {
         font-size: 1.4rem;
         line-height: 2rem;
         color: $text-dark;

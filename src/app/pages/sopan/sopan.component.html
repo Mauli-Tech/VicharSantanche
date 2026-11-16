@@ -1,12 +1,21 @@
 <app-header></app-header>
-<div class="container mt-2">
+<main class="container mt-2">
     <div class="sopan">
         <h1 class="title">{{this.kand_name}}</h1>
+        <div class="reader-loading" *ngIf="isLoading" role="status">
+            <span class="visually-hidden">सोपान लोड होत आहेत...</span>
+            <div class="reader-skeleton" *ngFor="let placeholder of loadingPlaceholders" aria-hidden="true">
+                <span class="skeleton-line"></span>
+                <span class="skeleton-line short"></span>
+            </div>
+        </div>
+        <p class="load-error" role="alert" *ngIf="loadError">{{loadError}}</p>
+        <p class="reader-empty" *ngIf="!isLoading && !loadError && !data.length">या काण्डात सोपान उपलब्ध नाहीत.</p>
         <div class="row">
-            <div class="col-12 sopan-con" *ngFor="let item of data">
-                <p (click)="openChaupaiPage(item?.sopan_no)" class="sopan-title">{{item?.sopan_name}}</p>
+            <div class="col-12 sopan-con" *ngFor="let item of data; let i = index" [style.animation-delay]="(i % 8) * 45 + 'ms'">
+                <button type="button" (click)="openChaupaiPage(item?.sopan_no)" class="sopan-title">{{item?.sopan_name}}</button>
             </div>
         </div>
     </div>
-</div>
+</main>
 <app-footer></app-footer>

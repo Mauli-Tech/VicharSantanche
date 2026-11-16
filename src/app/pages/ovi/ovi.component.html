@@ -1,11 +1,34 @@
 <app-header></app-header>
-<div class="container adhyay">
+<main class="container adhyay" [attr.aria-busy]="isLoading">
   <h1 class="heading">ज्ञानेश्वरी <br> {{adhyay_name}}</h1>
 
+  <div class="reader-loading" *ngIf="isLoading && !data.length" role="status">
+    <span class="visually-hidden">ओव्या लोड होत आहेत...</span>
+    <div class="reader-skeleton" *ngFor="let placeholder of loadingPlaceholders" aria-hidden="true">
+      <span class="skeleton-line skeleton-label"></span>
+      <span class="skeleton-line"></span>
+      <span class="skeleton-line short"></span>
+      <span class="skeleton-divider"></span>
+      <span class="skeleton-line"></span>
+      <span class="skeleton-line short"></span>
+    </div>
+  </div>
+  <p class="reader-status" *ngIf="isLoading && data.length" role="status">पुढील ओव्या लोड होत आहेत...</p>
+  <p class="load-error" role="alert" *ngIf="loadError">{{loadError}}</p>
+  <p class="reader-empty" *ngIf="!isLoading && !loadError && !data.length">या अध्यायात ओव्या उपलब्ध नाहीत.</p>
+
   <!-- Ovi list (paginated) -->
-  <div class="shlok-container" *ngFor="let item of data">
-    <h3 class="shlok">{{item?.ovi}}</h3>
-    <h4 class="arth">अर्थ - {{item?.ovi_arth}}</h4>
+  <div class="shlok-container" *ngFor="let item of data; let i = index" [style.animation-delay]="(i % 8) * 45 + 'ms'">
+    <div class="preceding-shlok" *ngIf="item?.precedingShlok as shlok">
+      <p class="shlok-label">श्लोक {{shlok.shlok_no}}</p>
+      <h3 class="shlok">{{shlok.shlok}}</h3>
+      <h4 class="arth">श्लोकाचा अर्थ - {{shlok.arth}}</h4>
+    </div>
+    <div class="ovi-section">
+      <p class="ovi-label">ओवी {{item?.ovi_no}}</p>
+      <h3 class="ovi">{{item?.ovi}}</h3>
+      <h4 class="arth">ओवीचा अर्थ - {{item?.ovi_arth}}</h4>
+    </div>
   </div>
 
   <!-- Pagination controls -->
@@ -32,5 +55,5 @@
     पृष्ठ {{currentPage}} / {{totalPages}} &nbsp;|&nbsp;
     एकूण ओव्या: {{data.length}}
   </div>
-</div>
+</main>
 <app-footer></app-footer>

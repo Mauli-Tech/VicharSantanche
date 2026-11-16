@@ -10,8 +10,11 @@ import { DatabaseService } from 'src/app/services/database.service';
 })
 export class ShlokComponent implements OnInit {
   public adhyay_no: number = 0;
-  public data: any;
+  public data: any[] = [];
   public adhyay_name: any;
+  public isLoading: boolean = false;
+  public loadError: string | null = null;
+  public readonly loadingPlaceholders = [1, 2, 3];
 
   constructor(
     private route: ActivatedRoute,
@@ -19,24 +22,35 @@ export class ShlokComponent implements OnInit {
     private dataService: DataService
   ) {
     this.route.params.subscribe(
-      (params) => (this.adhyay_no = params['adhyay_no'])
+      (params) => (this.adhyay_no = Number(params['adhyay_no']))
     );
     this.adhyay_name = this.dataService.adhyayName[this.adhyay_no];
-    console.log(this.adhyay_name);
   }
 
   ngOnInit(): void {
     this.getData(this.adhyay_no);
   }
 
-  getData(adhyay_no: number) {
-    return this.databaseService
-      .getAdhyay(adhyay_no)
-      .then((result) => {
-        this.data = result;
-      })
-      .catch((error) => {
-        console.error(error);
-      });
+  async getData(adhyay_no: number): Promise<void> {
+    this.isLoading = true;
+    this.loadError = null;
+
+    try {
+      const result = await this.databaseService.getAdhyay(adhyay_no);
+      if (!Array.isArray(result)) {
+        console.error('Unexpected shlok query result:', result);
+        this.data = [];
+        this.loadError = 'श्लोक लोड करता आले नाहीत. कृपया पुन्हा प्रयत्न करा.';
+        return;
+      }
+
+      this.data = result;
+    } catch (error) {
+      console.error(error);
+      this.data = [];
+      this.loadError = 'श्लोक लोड करताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.';
+    } finally {
+      this.isLoading = false;
+    }
   }
 }

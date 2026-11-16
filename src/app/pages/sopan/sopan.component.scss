@@ -44,6 +44,12 @@ $night-accent: #c9a46c;
         transition: all 0.3s ease;
 
         .sopan-title {
+          display: block;
+          width: 100%;
+          padding: 0;
+          border: 0;
+          background: transparent;
+          font-family: inherit;
           font-size: 1.3rem;
           color: $text-dark;
           cursor: pointer;
@@ -53,6 +59,11 @@ $night-accent: #c9a46c;
           &:hover {
             color: darken($accent-color, 20%);
             text-decoration: underline;
+          }
+
+          &:focus-visible {
+            outline: 3px solid #d59b3d;
+            outline-offset: 4px;
           }
         }
 

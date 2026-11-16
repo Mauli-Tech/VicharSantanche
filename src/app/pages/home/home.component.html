@@ -1,23 +1,51 @@
 <app-header></app-header>
 
-<div class="library-container">
-    <div class="book-grid">
-        <div *ngFor="let book of books" class="book-card" (click)="openBook(book)">
-            <img [src]="book.cover" alt="{{ book.title }}" class="book-cover" />
-            <h2 class="book-title">{{ book.title }}</h2>
-        </div>
+<main class="library-page">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">ज्ञान • भक्ती • प्रेरणा</p>
+      <h1 id="hero-title">संतविचारांचा <span>अक्षय ठेवा</span></h1>
+      <p class="hero-description">
+        भगवद्गीता, ज्ञानेश्वरी आणि श्रीरामचरितमानस यांतील जीवनाला दिशा देणारे विचार
+        एका शांत, सहज वाचता येणाऱ्या डिजिटल ग्रंथालयात.
+      </p>
+      <a class="hero-link" href="#grantha">ग्रंथ पाहा <span aria-hidden="true">↓</span></a>
     </div>
-</div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="hero-symbol">ॐ</span>
+      <span class="hero-caption">मननातून उमलणारे<br>जीवनज्ञान</span>
+    </div>
+  </section>
 
-<!-- Book Details Modal -->
-<div class="modal" *ngIf="selectedBook" @fadeIn>
-    <div class="modal-content" @zoomIn>
-        <span class="close" (click)="closeBook()">&times;</span>
-        <img [src]="selectedBook.cover" alt="{{ selectedBook.title }}" class="book" />
-        <h2>{{ selectedBook.title }}</h2>
-        <p>{{ selectedBook.description }}</p>
-        <button (click)="redirectBook(selectedBook.url)" class="read-button">Read Now</button>
+  <section class="library-section" id="grantha" aria-labelledby="library-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">डिजिटल ग्रंथालय</p>
+        <h2 id="library-title">आपला पुढचा वाचनप्रवास</h2>
+      </div>
+      <p class="section-note">निवडा, वाचा आणि चिंतन करा.</p>
     </div>
-</div>
+
+    <div class="book-grid">
+      <a *ngFor="let book of books" class="book-card" [routerLink]="book.url">
+        <div class="book-cover-wrap">
+          <img [src]="book.cover" [alt]="book.title + ' ग्रंथाचे मुखपृष्ठ'" class="book-cover" loading="lazy" />
+          <span class="book-number" aria-hidden="true">{{ book.number }}</span>
+        </div>
+        <div class="book-content">
+          <h3 class="book-title">{{ book.title }}</h3>
+          <p class="book-description">{{ book.description }}</p>
+          <span class="read-link">वाचन सुरू करा <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <aside class="closing-note">
+    <span class="note-mark" aria-hidden="true">✦</span>
+    <p>“विचार मनात रुजले, की जीवनाचा मार्ग उजळतो.”</p>
+    <span class="note-caption">संतवाङ्मयातून प्रेरणा घेऊया</span>
+  </aside>
+</main>
 
 <app-footer></app-footer>

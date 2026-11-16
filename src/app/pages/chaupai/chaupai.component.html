@@ -1,9 +1,20 @@
 <app-header></app-header>
-<div class="container adhyay">
+<main class="container adhyay" [attr.aria-busy]="isLoading">
     <h1 class="heading">श्रीरामचरितमानस <br> {{kand_name}} <br> {{this.sopan_name}} </h1>
-    <div class="shlok-container" *ngFor="let item of this.data">
+    <div class="reader-loading" *ngIf="isLoading" role="status">
+        <span class="visually-hidden">चौपाया लोड होत आहेत...</span>
+        <div class="reader-skeleton" *ngFor="let placeholder of loadingPlaceholders" aria-hidden="true">
+            <span class="skeleton-line"></span>
+            <span class="skeleton-line short"></span>
+            <span class="skeleton-divider"></span>
+            <span class="skeleton-line"></span>
+        </div>
+    </div>
+    <p class="load-error" role="alert" *ngIf="loadError">{{loadError}}</p>
+    <p class="reader-empty" *ngIf="!isLoading && !loadError && !data?.length">या सोपानात चौपाया उपलब्ध नाहीत.</p>
+    <div class="shlok-container" *ngFor="let item of data; let i = index" [style.animation-delay]="(i % 8) * 45 + 'ms'">
         <h3 class="shlok">{{item?.chaupai}}</h3>
         <h4 class="arth" *ngIf="item?.arth">अर्थ - {{item?.arth}}</h4>
     </div>
-</div>
+</main>
 <app-footer></app-footer>

@@ -86,6 +86,25 @@ export class DatabaseService {
     return { data: data ?? [], count: count ?? 0 };
   }
 
+  async getShloksByNumbers(adhyay_no: number, shlokNumbers: number[]) {
+    if (shlokNumbers.length === 0) {
+      return { data: [] };
+    }
+
+    const { data, error } = await supabase
+      .from("Shlok")
+      .select('adhyay_no, shlok_no, shlok, arth')
+      .eq('adhyay_no', adhyay_no)
+      .in('shlok_no', shlokNumbers);
+
+    if (error) {
+      console.error(error);
+      return { error };
+    }
+
+    return { data: data ?? [] };
+  }
+
   async getChaupai(kand_no: number, sopan_no: number) {
     let { data, error } = await supabase.from("Chaupai").select('*').eq('kand_no', kand_no).eq('sopan_no', sopan_no)
     if (error) {

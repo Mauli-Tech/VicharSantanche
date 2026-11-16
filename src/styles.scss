@@ -1,4 +1,216 @@
-/* You can add global styles to this file, and also import other style files */
+@use "./app/pages/home/home.component.scss";
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+:root {
+  --page-bg: #f7f5ee;
+  --surface-color: #fffdf8;
+  --text-color: #353a32;
+  --heading-color: #173d37;
+  --muted-color: #6d7268;
+  --accent-color: #e7bd72;
+  --accent-dark: #8f6322;
+  --border-color: #e7e1d4;
+  --serif-font: "Noto Serif Devanagari", "Nirmala UI", serif;
+  --sans-font: "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text-color);
+  font-family: var(--sans-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+::selection {
+  background: #e7bd72;
+  color: #173d37;
+}
+
+.library-page .closing-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 3rem 0 0;
+  padding: 2rem 1rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--heading-color);
+  text-align: center;
+}
+
+.library-page .closing-note p {
+  margin: .4rem 0;
+  font-family: var(--serif-font);
+  font-size: 1.2rem;
+}
+
+.library-page .note-mark {
+  color: var(--accent-dark);
+  font-size: 1.2rem;
+}
+
+.library-page .note-caption {
+  color: var(--muted-color);
+  font-size: .9rem;
+}
+
+.container.adhyay .preceding-shlok {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid #e6d3ac;
+  border-left: 4px solid #b8893f;
+  border-radius: 8px;
+  background: #f7f0e2;
+}
+
+.container.adhyay .shlok-label {
+  margin: 0 0 .5rem;
+  color: #79551f;
+  font-size: .95rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.container.adhyay .preceding-shlok .shlok {
+  color: #584321;
+}
+
+.container.adhyay .ovi-section {
+  padding: .25rem .25rem .15rem 1rem;
+  border-left: 3px solid #628777;
+}
+
+.container.adhyay .ovi-label {
+  margin: 0 0 .5rem;
+  color: #285447;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.container.adhyay .ovi {
+  color: #263d36;
+}
+
+.container.adhyay .load-error {
+  padding: .75rem 1rem;
+  border-radius: 8px;
+  background: #fff1e8;
+  color: #8a351f;
+  text-align: center;
+}
+
+.reader-loading {
+  display: grid;
+  gap: 1rem;
+}
+
+.reader-skeleton {
+  display: grid;
+  gap: .85rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffdf8, #f5f0e5);
+}
+
+.skeleton-line,
+.skeleton-divider {
+  display: block;
+  height: 1rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e9e3d7 25%, #f5f1e8 45%, #e9e3d7 65%);
+  background-size: 250% 100%;
+  animation: reader-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-line {
+  width: 88%;
+  margin: 0 auto;
+}
+
+.skeleton-line.skeleton-label {
+  width: 28%;
+  height: .75rem;
+}
+
+.skeleton-line.short {
+  width: 58%;
+}
+
+.skeleton-divider {
+  width: 100%;
+  height: 1px;
+  margin: .25rem 0;
+  background: var(--border-color);
+}
+
+.reader-status,
+.reader-empty {
+  padding: .75rem 1rem;
+  border-radius: 10px;
+  color: var(--heading-color);
+  text-align: center;
+}
+
+.reader-status {
+  background: #edf2eb;
+}
+
+.reader-empty {
+  border: 1px dashed var(--border-color);
+  background: var(--surface-color);
+}
+
+.container.adhyay .shlok-container,
+.container .sopan-con {
+  animation: reader-enter .42s ease both;
+}
+
+.container.adhyay .shlok-container h3 {
+  max-width: 46rem;
+  margin-right: auto;
+  margin-left: auto;
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+  line-height: 2;
+  text-wrap: pretty;
+}
+
+.container.adhyay .shlok-container .arth {
+  line-height: 1.9;
+}
+
+@keyframes reader-shimmer {
+  to { background-position: -250% 0; }
+}
+
+@keyframes reader-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-skeleton,
+  .skeleton-line,
+  .skeleton-divider,
+  .container.adhyay .shlok-container,
+  .container .sopan-con {
+    animation: none;
+  }
+}

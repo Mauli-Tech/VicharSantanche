@@ -1,50 +1,39 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { trigger, state, style, transition, animate } from '@angular/animations';
+import { Component } from '@angular/core';
+
+interface Book {
+  title: string;
+  cover: string;
+  description: string;
+  url: string;
+  number: string;
+}
 
 @Component({
   selector: 'app-home',
-  templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss'],
-  animations: [
-    trigger('fadeIn', [
-      transition(':enter', [
-        style({ opacity: 0 }),
-        animate('0.5s ease-in', style({ opacity: 1 }))
-      ]),
-    ]),
-    trigger('zoomIn', [
-      transition(':enter', [
-        style({ transform: 'scale(0.8)' }),
-        animate('0.3s ease-out', style({ transform: 'scale(1)' }))
-      ]),
-    ]),
-  ]
+  templateUrl: './home.component.html'
 })
-export class HomeComponent implements OnInit {
-
-  constructor(public router: Router) { }
-
-  ngOnInit(): void {
-  }
-
-  books = [
-    { title: 'Bhagavad Gita (गीता)', cover: 'assets/wallpaper.png', description: 'A Hindu scripture that is part of the Mahabharata.', url: 'gita'},
-    { title: 'Dnyaneshwari (ज्ञानेश्वरी)', cover: 'assets/adhyay18.jpg', description: 'A commentary on the Bhagavad Gita by Sant Dnyaneshwar.', url: 'dnyaneshwari' },
-    { title: 'Ramcharitmanas (श्रीरामचरितमानस)', cover: 'assets/Ramcharitmanas.jpg', description: 'An epic poem by Tulsidas retelling the Ramayana.', url: 'shriramcharitmanas' }
+export class HomeComponent {
+  books: Book[] = [
+    {
+      title: 'भगवद्गीता',
+      cover: 'assets/wallpaper.png',
+      description: 'श्रीमद्भगवद्गीतेतील अध्याय आणि जीवनाला दिशा देणारे श्लोक.',
+      url: '/gita',
+      number: '०१'
+    },
+    {
+      title: 'श्री ज्ञानेश्वरी',
+      cover: 'assets/adhyay18.jpg',
+      description: 'संत ज्ञानेश्वर महाराजांनी उलगडलेला गीतेचा भक्तिमय भावार्थ.',
+      url: '/dnyaneshwari',
+      number: '०२'
+    },
+    {
+      title: 'श्रीरामचरितमानस',
+      cover: 'assets/Ramcharitmanas.jpg',
+      description: 'गोस्वामी तुलसीदासांच्या रामकथेमधील सात पवित्र काण्ड.',
+      url: '/shriramcharitmanas',
+      number: '०३'
+    }
   ];
-  selectedBook: any = null;
-
-  openBook(book: any) {
-    this.selectedBook = book;
-  }
-
-  closeBook() {
-    this.selectedBook = null;
-  }
-
-  redirectBook(url: any){
-    this.router.navigate([url])
-  }
-
 }
