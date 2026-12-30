@@ -14,70 +14,93 @@ const routes: Routes = [
     path: '',
     component: HomeComponent,
     data: {
-      pageTitle: 'विचार संतांचे | मराठी संतसाहित्य आणि आध्यात्मिक ग्रंथ',
-      pageDescription: 'भगवद्गीता, ज्ञानेश्वरी आणि श्रीरामचरितमानस यांचा मराठी डिजिटल ग्रंथसंग्रह.'
+      animation: 'home',
+      pageTitle: 'विचार संतांचे | भगवद्गीता, ज्ञानेश्वरी आणि श्रीरामचरितमानस मराठीत वाचा',
+      pageDescription: 'श्रीमद्भगवद्गीता (१८ अध्याय व मराठी अर्थ), संत ज्ञानेश्वर महाराजांची श्री ज्ञानेश्वरी (ओव्या व भावार्थ) आणि श्रीरामचरितमानस (७ काण्ड व चौपाया) ऑनलाइन मोफत वाचा.',
+      pageKeywords: 'विचार संतांचे, मराठी संतसाहित्य, भगवद्गीता मराठी, ज्ञानेश्वरी मराठी, श्रीरामचरितमानस, Bhagavad Gita in Marathi, Dnyaneshwari in Marathi, Sant Dnyaneshwar, Ramcharitmanas Marathi',
+      pageImage: 'assets/art/book-gita.jpg'
     }
   },
   {
     path: 'gita',
     component: GitaAdhyayComponent,
     data: {
-      pageTitle: 'भगवद्गीता मराठी | विचार संतांचे',
-      pageDescription: 'भगवद्गीतेचे अध्याय, श्लोक आणि जीवनाला दिशा देणारे आध्यात्मिक विचार मराठीत वाचा.'
+      animation: 'gita',
+      pageTitle: 'श्रीमद्भगवद्गीता मराठी (सर्व १८ अध्याय व अर्थ) | विचार संतांचे',
+      pageDescription: 'श्रीमद्भगवद्गीतेचे सर्व १८ अध्याय (अर्जुनविषादयोग ते मोक्षसंन्यासयोग), संस्कृत श्लोक आणि सोप्या मराठी अर्थासह वाचा.',
+      pageKeywords: 'श्रीमद्भगवद्गीता मराठी, भगवद्गीता १८ अध्याय, Bhagavad Gita Marathi Shlok Arth, गीता अध्याय, कर्मयोग, भक्तियोग',
+      pageImage: 'assets/art/book-gita.jpg'
     }
   },
   {
     path: 'dnyaneshwari',
     component: DnyaneshwariAdhyayComponent,
     data: {
-      pageTitle: 'ज्ञानेश्वरी मराठी | विचार संतांचे',
-      pageDescription: 'संत ज्ञानेश्वर महाराजांची ज्ञानेश्वरी आणि गीतेचा भक्तिमय मराठी भावार्थ वाचा.'
+      animation: 'dnyaneshwari',
+      pageTitle: 'श्री ज्ञानेश्वरी मराठी (सर्व १८ अध्याय व ओव्या अर्थ) | विचार संतांचे',
+      pageDescription: 'संत श्री ज्ञानेश्वर महाराज रचित श्री ज्ञानेश्वरी (भावार्थदीपिका) मधील सर्व १८ अध्याय, मूळ ओव्या, संबंधित गीता श्लोक आणि सोपा मराठी भावार्थ वाचा.',
+      pageKeywords: 'श्री ज्ञानेश्वरी मराठी, ज्ञानेश्वरी ओव्या अर्थ, भावार्थदीपिका, संत ज्ञानेश्वर महाराज, Dnyaneshwari in Marathi, Dnyaneshwari Ovi',
+      pageImage: 'assets/art/book-dnyaneshwari.png'
     }
   },
   {
     path: 'gita/adhyay/:adhyay_no',
     component: ShlokComponent,
     data: {
-      pageTitle: 'भगवद्गीता श्लोक व अर्थ | विचार संतांचे',
-      pageDescription: 'भगवद्गीतेतील अध्यायानुसार श्लोक आणि मराठीतील आध्यात्मिक विचार वाचा.'
+      animation: 'shlok',
+      pageTitle: 'भगवद्गीता श्लोक व मराठी अर्थ | विचार संतांचे',
+      pageDescription: 'भगवद्गीतेतील अध्यायानुसार संस्कृत श्लोक आणि सोप्या मराठीतील आध्यात्मिक अर्थ वाचा.'
     }
   },
   {
     path: 'dnyaneshwari/adhyay/:adhyay_no',
     component: OviComponent,
     data: {
-      pageTitle: 'ज्ञानेश्वरी ओव्या | विचार संतांचे',
-      pageDescription: 'ज्ञानेश्वरीच्या अध्यायांतील ओव्या आणि संत ज्ञानेश्वरांचा आध्यात्मिक भावार्थ वाचा.'
+      animation: 'ovi',
+      pageTitle: 'श्री ज्ञानेश्वरी ओव्या व भावार्थ | विचार संतांचे',
+      pageDescription: 'संत ज्ञानेश्वर महाराजांच्या ज्ञानेश्वरीतील अध्यायानुसार ओव्या आणि मराठी भावार्थ वाचा.'
     }
   },
   {
     path: 'shriramcharitmanas',
     component: ShriramcharitmanasKandComponent,
     data: {
-      pageTitle: 'श्रीरामचरितमानस | विचार संतांचे',
-      pageDescription: 'श्रीरामचरितमानसातील सात काण्ड आणि प्रभू श्रीरामांची भक्तिमय कथा वाचा.'
+      animation: 'ramcharitmanas',
+      pageTitle: 'श्रीरामचरितमानस मराठी (सात काण्ड व चौपाया) | विचार संतांचे',
+      pageDescription: 'गोस्वामी तुलसीदास रचित श्रीरामचरितमानस मधील सात काण्ड — बालकाण्ड, अयोध्याकाण्ड, अरण्यकाण्ड, किष्किन्धाकाण्ड, सुन्दरकाण्ड, लंकाकाण्ड आणि उत्तरकाण्ड वाचा.',
+      pageKeywords: 'श्रीरामचरितमानस, रामचरितमानस मराठी, सुन्दरकाण्ड, बालकाण्ड, तुलसीदास चौपाया, Shri Ramcharitmanas Marathi',
+      pageImage: 'assets/art/book-ramcharitmanas.png'
     }
   },
   {
     path: 'shriramcharitmanas/kand/:kand_no',
     component: SopanComponent,
     data: {
-      pageTitle: 'रामचरितमानस काण्ड | विचार संतांचे',
-      pageDescription: 'श्रीरामचरितमानसातील काण्डनिहाय सोपान आणि रामकथा वाचा.'
+      animation: 'sopan',
+      pageTitle: 'श्रीरामचरितमानस काण्ड व सोपान | विचार संतांचे',
+      pageDescription: 'श्रीरामचरितमानसातील काण्डनिहाय सोपान आणि प्रभू श्रीरामांची भक्तिमय कथा वाचा.'
     }
   },
   {
     path: 'shriramcharitmanas/kand/:kand_no/:sopan_no',
     component: ChaupaiComponent,
     data: {
-      pageTitle: 'रामचरितमानस चौपाया | विचार संतांचे',
+      animation: 'chaupai',
+      pageTitle: 'श्रीरामचरितमानस चौपाया व अर्थ | विचार संतांचे',
       pageDescription: 'श्रीरामचरितमानसातील सोपानानुसार चौपाया आणि भक्तिमय अर्थ वाचा.'
     }
+  },
+  {
+    path: '**',
+    redirectTo: ''
   }
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { useHash: true })],
+  imports: [RouterModule.forRoot(routes, {
+    useHash: false,
+    scrollPositionRestoration: 'top'
+  })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

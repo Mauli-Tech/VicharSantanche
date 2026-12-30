@@ -1,21 +1,59 @@
 <app-header></app-header>
-<main class="container mt-2">
-    <div class="sopan">
-        <h1 class="title">{{this.kand_name}}</h1>
-        <div class="reader-loading" *ngIf="isLoading" role="status">
-            <span class="visually-hidden">सोपान लोड होत आहेत...</span>
-            <div class="reader-skeleton" *ngFor="let placeholder of loadingPlaceholders" aria-hidden="true">
-                <span class="skeleton-line"></span>
-                <span class="skeleton-line short"></span>
-            </div>
-        </div>
-        <p class="load-error" role="alert" *ngIf="loadError">{{loadError}}</p>
-        <p class="reader-empty" *ngIf="!isLoading && !loadError && !data.length">या काण्डात सोपान उपलब्ध नाहीत.</p>
-        <div class="row">
-            <div class="col-12 sopan-con" *ngFor="let item of data; let i = index" [style.animation-delay]="(i % 8) * 45 + 'ms'">
-                <button type="button" (click)="openChaupaiPage(item?.sopan_no)" class="sopan-title">{{item?.sopan_name}}</button>
-            </div>
-        </div>
+<main
+  class="container mt-2 reader-stage"
+  appSwipeNav
+  (swipePrev)="goToPrev()"
+  (swipeNext)="goToNext()"
+  (swipeFeedback)="onSwipeFeedback($event)">
+  <div class="sopan">
+    <app-reader-toolbar
+      backLink="/shriramcharitmanas"
+      backLabel="सर्व काण्ड"
+      [hasPrev]="hasPrev"
+      [hasNext]="hasNext"
+      [prevLabel]="prevLabel"
+      [nextLabel]="nextLabel"
+      [swipeState]="swipeState"
+      (prevClick)="goToPrev()"
+      (nextClick)="goToNext()">
+    </app-reader-toolbar>
+
+    <div class="reader-hero-art" *ngIf="kandMeta as meta" appTilt3d [tiltMax]="5" [tiltScale]="1.01">
+      <span class="card-glare" aria-hidden="true"></span>
+      <img [src]="meta.image" [alt]="meta.title" />
+      <div class="reader-hero-overlay">
+        <span class="reader-hero-eyebrow">श्रीरामचरितमानस • काण्ड {{ meta.marathiNo }}</span>
+        <h1 class="reader-hero-title">{{ meta.title }}</h1>
+        <p class="reader-hero-theme">{{ meta.subtitle }}</p>
+      </div>
     </div>
+    <h1 class="title" *ngIf="!kandMeta">{{kand_name}}</h1>
+
+    <div class="reader-loading" *ngIf="isLoading" role="status">
+      <span class="visually-hidden">सोपान लोड होत आहेत...</span>
+      <div class="reader-skeleton" *ngFor="let placeholder of loadingPlaceholders" aria-hidden="true">
+        <span class="skeleton-line"></span>
+        <span class="skeleton-line short"></span>
+      </div>
+    </div>
+    <p class="load-error" role="alert" *ngIf="loadError">{{loadError}}</p>
+    <p class="reader-empty" *ngIf="!isLoading && !loadError && !data.length">या काण्डात सोपान उपलब्ध नाहीत.</p>
+
+    <div class="sopan-list">
+      <a
+        class="sopan-con"
+        *ngFor="let item of data; let i = index"
+        [routerLink]="['/shriramcharitmanas/kand', kand_no, item?.sopan_no]"
+        appTilt3d
+        [tiltMax]="5"
+        [tiltScale]="1.012"
+        [style.animation-delay]="(i % 8) * 45 + 'ms'">
+        <span class="card-glare" aria-hidden="true"></span>
+        <span class="sopan-index">{{ i + 1 }}</span>
+        <span class="sopan-title">{{item?.sopan_name}}</span>
+        <span class="sopan-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
 </main>
 <app-footer></app-footer>

@@ -1,66 +1,56 @@
 <app-header></app-header>
-<div class="container">
-  <div class="bg">
-    <img src="assets/Ramcharitmanas.jpg" class="img-fluid"/>
-  </div>
-    <h1 class="heading">श्रीरामचरितमानस</h1>
-    <div class="row mb-2">
-        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
-            <div class="card my-3" (click)="goToSopanPage(1)">
-                <img src="assets/Ramcharitmanas.jpg" class="card-img-top" alt="...">
-                <div class="card-body">
-                  <h4 class="card-title title">बालकाण्ड</h4>
-                </div>
-              </div>
-        </div>
-        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
-            <div class="card my-3" (click)="goToSopanPage(2)">
-                <img src="assets/Ramcharitmanas.jpg" class="card-img-top" alt="...">
-                <div class="card-body">
-                  <h4 class="card-title title">अयोध्याकाण्ड</h4>
-                </div>
-              </div>
-        </div>
-        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
-            <div class="card my-3" (click)="goToSopanPage(3)">
-                <img src="assets/Ramcharitmanas.jpg" class="card-img-top" alt="...">
-                <div class="card-body">
-                  <h4 class="card-title title">अरण्यकाण्ड</h4>
-                </div>
-              </div>
-        </div>
-        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
-            <div class="card my-3" (click)="goToSopanPage(4)">
-                <img src="assets/Ramcharitmanas.jpg" class="card-img-top" alt="...">
-                <div class="card-body">
-                  <h4 class="card-title title">किष्किन्धाकाण्ड</h4>
-                </div>
-              </div>
-        </div>
-        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
-            <div class="card my-3" (click)="goToSopanPage(5)">
-                <img src="assets/Ramcharitmanas.jpg" class="card-img-top" alt="...">
-                <div class="card-body">
-                  <h4 class="card-title title">सुन्दरकाण्ड</h4>
-                </div>
-              </div>
-        </div>
-        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
-            <div class="card my-3" (click)="goToSopanPage(6)">
-                <img src="assets/Ramcharitmanas.jpg" class="card-img-top" alt="...">
-                <div class="card-body">
-                  <h4 class="card-title title">लंकाकाण्ड</h4>
-                </div>
-              </div>
-        </div>
-        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
-            <div class="card my-3" (click)="goToSopanPage(7)">
-                <img src="assets/Ramcharitmanas.jpg" class="card-img-top" alt="...">
-                <div class="card-body">
-                  <h4 class="card-title title">उत्तरकाण्ड </h4>
-                </div>
-              </div>
-        </div>
+
+<main class="grantha-page">
+  <nav class="breadcrumb-nav" aria-label="ब्रेडक्रंब">
+    <a routerLink="/">मुख्यपृष्ठ</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">श्रीरामचरितमानस</span>
+  </nav>
+
+  <section class="grantha-banner" aria-labelledby="ramcharitmanas-title">
+    <app-sacred-canvas [particleCount]="32"></app-sacred-canvas>
+    <div class="grantha-banner-media" appTilt3d [tiltMax]="10" [tiltScale]="1.03">
+      <span class="card-glare" aria-hidden="true"></span>
+      <img src="assets/art/book-ramcharitmanas.png" alt="प्रभू श्रीराम — श्रीरामचरितमानस" fetchpriority="high" decoding="async" />
     </div>
-</div>
+    <div class="grantha-banner-copy">
+      <p class="banner-eyebrow">गोस्वामी तुलसीदास • सात पवित्र काण्ड</p>
+      <h1 id="ramcharitmanas-title" class="banner-heading">श्रीरामचरितमानस</h1>
+      <p class="banner-subtitle">मर्यादा पुरुषोत्तम प्रभू श्रीरामांची भक्ती, आदर्श आणि जीवनमूल्यांनी समृद्ध कथा — प्रत्येक काण्डातील सोपान आणि चौपाया मराठी अर्थासह वाचा.</p>
+    </div>
+  </section>
+
+  <section class="chapter-grid kand-grid" aria-label="श्रीरामचरितमानस सात काण्ड">
+    <a
+      class="chapter-card"
+      *ngFor="let kand of kands; let i = index"
+      [routerLink]="['/shriramcharitmanas/kand', kand.no]"
+      appTilt3d
+      [tiltMax]="10"
+      [tiltScale]="1.03"
+      appReveal
+      revealVariant="up"
+      [revealDelay]="i * 75">
+      <span class="card-glare" aria-hidden="true"></span>
+      <div class="chapter-media">
+        <img [src]="kand.image" [alt]="'श्रीरामचरितमानस ' + kand.title" loading="lazy" decoding="async" />
+        <div class="chapter-media-scrim" aria-hidden="true"></div>
+        <span class="chapter-badge" aria-hidden="true">{{ kand.marathiNo }}</span>
+      </div>
+      <div class="chapter-body">
+        <span class="chapter-label">काण्ड {{ kand.marathiNo }}</span>
+        <h2 class="chapter-title">{{ kand.title }}</h2>
+        <p class="chapter-subtitle">{{ kand.subtitle }}</p>
+      </div>
+    </a>
+  </section>
+
+  <section class="grantha-seo-note" appReveal revealVariant="up" aria-labelledby="ram-about">
+    <h2 id="ram-about">श्रीरामचरितमानस ग्रंथाचे महत्त्व</h2>
+    <p>
+      गोस्वामी तुलसीदासांनी रचलेले <strong>श्रीरामचरितमानस</strong> हे भक्ती, मर्यादा, कर्तव्य आणि कुटुंबमूल्यांचे अद्वितीय महाकाव्य आहे. बालकाण्डापासून उत्तरकाण्डापर्यंतच्या सात काण्डांमध्ये प्रभू श्रीराम, माता सीता, लक्ष्मण, भरत आणि श्री हनुमानजी यांच्या आदर्श चरित्राचे सोपाननिहाय चौपाया व अर्थासह वाचन करता येते.
+    </p>
+  </section>
+</main>
+
 <app-footer></app-footer>

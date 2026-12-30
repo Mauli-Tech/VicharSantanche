@@ -1,5 +1,22 @@
 import { Injectable } from '@angular/core';
 
+export interface ChapterItem {
+  no: number;
+  marathiNo: string;
+  label: string;
+  title: string;
+  theme: string;
+  image: string;
+}
+
+export interface KandItem {
+  no: number;
+  marathiNo: string;
+  title: string;
+  subtitle: string;
+  image: string;
+}
+
 type AdhyayName = {
   [key: number]: string;
 };
@@ -10,6 +27,205 @@ type AdhyayName = {
 export class DataService {
 
   constructor() { }
+
+  readonly adhyayList: ChapterItem[] = [
+    {
+      no: 1,
+      marathiNo: '०१',
+      label: 'अध्याय पहिला',
+      title: 'अर्जुनविषादयोग',
+      theme: 'कुरुक्षेत्रावरील संभ्रम व संवाद',
+      image: 'assets/art/adhyay-01.jpg'
+    },
+    {
+      no: 2,
+      marathiNo: '०२',
+      label: 'अध्याय दुसरा',
+      title: 'सांख्ययोग',
+      theme: 'अमर आत्मा व स्थितप्रज्ञता',
+      image: 'assets/art/adhyay-02.jpg'
+    },
+    {
+      no: 3,
+      marathiNo: '०३',
+      label: 'अध्याय तिसरा',
+      title: 'कर्मयोग',
+      theme: 'निष्काम कर्म व कर्तव्यधर्म',
+      image: 'assets/art/adhyay-03.jpg'
+    },
+    {
+      no: 4,
+      marathiNo: '०४',
+      label: 'अध्याय चौथा',
+      title: 'ज्ञानकर्मसंन्यासयोग',
+      theme: 'अवतारकार्य व ज्ञानयज्ञ',
+      image: 'assets/adhyay4.jpg'
+    },
+    {
+      no: 5,
+      marathiNo: '०५',
+      label: 'अध्याय पाचवा',
+      title: 'कर्मसंन्यासयोग',
+      theme: 'कमलपत्रासम अनासक्त जीवन',
+      image: 'assets/art/adhyay-05.jpg'
+    },
+    {
+      no: 6,
+      marathiNo: '०६',
+      label: 'अध्याय सहावा',
+      title: 'आत्मसंयमयोग',
+      theme: 'ध्यानयोग व मनाचा संयम',
+      image: 'assets/art/adhyay-06.jpg'
+    },
+    {
+      no: 7,
+      marathiNo: '०७',
+      label: 'अध्याय सातवा',
+      title: 'ज्ञानविज्ञानयोग',
+      theme: 'सूत्रातील मण्यांप्रमाणे ईश्वरी अस्तित्व',
+      image: 'assets/art/adhyay-07.jpg'
+    },
+    {
+      no: 8,
+      marathiNo: '०८',
+      label: 'अध्याय आठवा',
+      title: 'अक्षरब्रह्मयोग',
+      theme: 'अविनाशी ब्रह्म व अंतिम स्मरण',
+      image: 'assets/art/adhyay-08.jpg'
+    },
+    {
+      no: 9,
+      marathiNo: '०९',
+      label: 'अध्याय नववा',
+      title: 'राजविद्याराजगुह्ययोग',
+      theme: 'पत्रं पुष्पं फलं तोयं — प्रेमभक्ती',
+      image: 'assets/art/adhyay-09.jpg'
+    },
+    {
+      no: 10,
+      marathiNo: '१०',
+      label: 'अध्याय दहावा',
+      title: 'विभूतियोग',
+      theme: 'सृष्टीतील दिव्य ईश्वरी विभूती',
+      image: 'assets/art/adhyay-10.jpg'
+    },
+    {
+      no: 11,
+      marathiNo: '११',
+      label: 'अध्याय अकरावा',
+      title: 'विश्वरूपदर्शनयोग',
+      theme: 'अनंत विराट विश्वरूपाचे दर्शन',
+      image: 'assets/adhyay11.jpg'
+    },
+    {
+      no: 12,
+      marathiNo: '१२',
+      label: 'अध्याय बारावा',
+      title: 'भक्तियोग',
+      theme: 'अनन्य प्रेम व भक्ताची लक्षणे',
+      image: 'assets/adhyay12.jpg'
+    },
+    {
+      no: 13,
+      marathiNo: '१३',
+      label: 'अध्याय तेरावा',
+      title: 'क्षेत्रक्षत्रज्ञविभागयोग',
+      theme: 'क्षेत्र (प्रकृती) आणि क्षेत्रज्ञ (साक्षी)',
+      image: 'assets/art/adhyay-13.jpg'
+    },
+    {
+      no: 14,
+      marathiNo: '१४',
+      label: 'अध्याय चौदावा',
+      title: 'गुणत्रयविभागयोग',
+      theme: 'सत्त्व, रज, तम व गुणातीत अवस्था',
+      image: 'assets/adhyay14.jpg'
+    },
+    {
+      no: 15,
+      marathiNo: '१५',
+      label: 'अध्याय पंधरावा',
+      title: 'पुरुषोत्तमयोग',
+      theme: 'संसाररूपी अश्वत्थ वृक्ष व पुरुषोत्तम',
+      image: 'assets/adhyay15.jpg'
+    },
+    {
+      no: 16,
+      marathiNo: '१६',
+      label: 'अध्याय सोळावा',
+      title: 'दैवासुरसंपद्विभागयोग',
+      theme: 'दैवी सद्गुण व सात्त्विक आचरण',
+      image: 'assets/krishna.jpg'
+    },
+    {
+      no: 17,
+      marathiNo: '१७',
+      label: 'अध्याय सतरावा',
+      title: 'श्रद्धात्रयविभागयोग',
+      theme: 'सात्त्विक श्रद्धा, तप आणि दान',
+      image: 'assets/adhyay17.jpg'
+    },
+    {
+      no: 18,
+      marathiNo: '१८',
+      label: 'अध्याय अठरावा',
+      title: 'मोक्षसंन्यासयोग',
+      theme: 'संपूर्ण शरणागती व परम मोक्ष',
+      image: 'assets/wallpaper.png'
+    }
+  ];
+
+  readonly kandList: KandItem[] = [
+    {
+      no: 1,
+      marathiNo: '०१',
+      title: 'बालकाण्ड',
+      subtitle: 'प्रभू श्रीराम जन्म व बाललीला',
+      image: 'assets/art/kand-01.svg'
+    },
+    {
+      no: 2,
+      marathiNo: '०२',
+      title: 'अयोध्याकाण्ड',
+      subtitle: 'वनवास व भरत भक्ती',
+      image: 'assets/art/kand-02.svg'
+    },
+    {
+      no: 3,
+      marathiNo: '०३',
+      title: 'अरण्यकाण्ड',
+      subtitle: 'पंचवटी व ऋषिदर्शन',
+      image: 'assets/art/kand-03.svg'
+    },
+    {
+      no: 4,
+      marathiNo: '०४',
+      title: 'किष्किन्धाकाण्ड',
+      subtitle: 'हनुमान-सुग्रीव मैत्री व पंपासरोवर',
+      image: 'assets/art/kand-04.jpg'
+    },
+    {
+      no: 5,
+      marathiNo: '०५',
+      title: 'सुन्दरकाण्ड',
+      subtitle: 'हनुमानजींची लंका यात्रा',
+      image: 'assets/art/kand-05.svg'
+    },
+    {
+      no: 6,
+      marathiNo: '०६',
+      title: 'लंकाकाण्ड',
+      subtitle: 'रामसेतू व धर्मविजय',
+      image: 'assets/art/kand-06.svg'
+    },
+    {
+      no: 7,
+      marathiNo: '०७',
+      title: 'उत्तरकाण्ड',
+      subtitle: 'दीपोत्सव, रामराज्य व भक्तिज्ञान',
+      image: 'assets/art/kand-07.svg'
+    }
+  ];
 
   adhyayName: AdhyayName = {
     1: "अध्याय पहिला - अर्जुनविषादयोग",
@@ -30,7 +246,7 @@ export class DataService {
     16: "अध्याय सोळावा - दैवासुरसंपद्विभागयोग",
     17: "अध्याय सतरावा - श्रद्धात्रयविभागयोग",
     18: "अध्याय अठरावा - मोक्षसंन्यासयोग",
-  }
+  };
 
   kandName: AdhyayName = {
     1: "बालकाण्ड",
@@ -40,5 +256,13 @@ export class DataService {
     5: "सुन्दरकाण्ड",
     6: "लंकाकाण्ड",
     7: "उत्तरकाण्ड "
+  };
+
+  getAdhyayMeta(adhyayNo: number): ChapterItem | undefined {
+    return this.adhyayList.find((item) => item.no === adhyayNo);
+  }
+
+  getKandMeta(kandNo: number): KandItem | undefined {
+    return this.kandList.find((item) => item.no === kandNo);
   }
 }

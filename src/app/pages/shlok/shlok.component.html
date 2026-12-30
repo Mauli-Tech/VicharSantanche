@@ -1,21 +1,73 @@
 <app-header></app-header>
-<main class="container adhyay" [attr.aria-busy]="isLoading">
-    <h1 class="heading">श्रीमद्‌भगवद्‌गीता <br> {{adhyay_name}}</h1>
-    <div class="reader-loading" *ngIf="isLoading && !data.length" role="status">
-        <span class="visually-hidden">श्लोक लोड होत आहेत...</span>
-        <div class="reader-skeleton" *ngFor="let placeholder of loadingPlaceholders" aria-hidden="true">
-            <span class="skeleton-line skeleton-label"></span>
-            <span class="skeleton-line"></span>
-            <span class="skeleton-line short"></span>
-            <span class="skeleton-divider"></span>
-            <span class="skeleton-line"></span>
-        </div>
+<main
+  class="container adhyay reader-stage"
+  [attr.aria-busy]="isLoading"
+  appSwipeNav
+  (swipePrev)="goToPrev()"
+  (swipeNext)="goToNext()"
+  (swipeFeedback)="onSwipeFeedback($event)">
+  <app-reader-toolbar
+    backLink="/gita"
+    backLabel="सर्व अध्याय"
+    [hasPrev]="hasPrev"
+    [hasNext]="hasNext"
+    [prevLabel]="prevLabel"
+    [nextLabel]="nextLabel"
+    [swipeState]="swipeState"
+    [toastMessage]="toastMessage"
+    (prevClick)="goToPrev()"
+    (nextClick)="goToNext()">
+  </app-reader-toolbar>
+
+  <div class="reader-hero-art" *ngIf="chapterMeta as meta" appTilt3d [tiltMax]="5" [tiltScale]="1.01">
+    <span class="card-glare" aria-hidden="true"></span>
+    <img [src]="meta.image" [alt]="meta.label + ' - ' + meta.title" />
+    <div class="reader-hero-overlay">
+      <span class="reader-hero-eyebrow">श्रीमद्‌भगवद्‌गीता • {{ meta.label }}</span>
+      <h1 class="reader-hero-title">{{ meta.title }}</h1>
+      <p class="reader-hero-theme">{{ meta.theme }}</p>
     </div>
-    <p class="load-error" role="alert" *ngIf="loadError">{{loadError}}</p>
-    <p class="reader-empty" *ngIf="!isLoading && !loadError && !data.length">या अध्यायात श्लोक उपलब्ध नाहीत.</p>
-    <div class="shlok-container" *ngFor="let item of data; let i = index" [style.animation-delay]="(i % 8) * 45 + 'ms'">
-        <h3 class="shlok">{{item?.shlok}}</h3>
-        <h4 class="arth">अर्थ - {{item?.arth}}</h4>
+  </div>
+  <h1 class="heading" *ngIf="!chapterMeta">श्रीमद्‌भगवद्‌गीता <br> {{adhyay_name}}</h1>
+
+  <p class="gesture-hint" *ngIf="!isLoading && data.length">
+    ← स्वाइप करा किंवा बाण की वापरा →
+  </p>
+
+  <div class="reader-loading" *ngIf="isLoading && !data.length" role="status">
+    <span class="visually-hidden">श्लोक लोड होत आहेत...</span>
+    <div class="reader-skeleton" *ngFor="let placeholder of loadingPlaceholders" aria-hidden="true">
+      <span class="skeleton-line skeleton-label"></span>
+      <span class="skeleton-line"></span>
+      <span class="skeleton-line short"></span>
+      <span class="skeleton-divider"></span>
+      <span class="skeleton-line"></span>
     </div>
+  </div>
+  <p class="load-error" role="alert" *ngIf="loadError">{{loadError}}</p>
+  <p class="reader-empty" *ngIf="!isLoading && !loadError && !data.length">या अध्यायात श्लोक उपलब्ध नाहीत.</p>
+
+  <article
+    class="shlok-container verse-card"
+    *ngFor="let item of data; let i = index"
+    [style.animation-delay]="(i % 8) * 45 + 'ms'">
+    <div class="verse-meta">
+      <span class="verse-chip">श्लोक {{ item?.shlok_no || (i + 1) }}</span>
+      <button type="button" class="copy-verse-btn" (click)="copyVerse(item)" aria-label="श्लोक कॉपी करा" title="श्लोक कॉपी करा">
+        कॉपी
+      </button>
+    </div>
+    <p class="shlok">{{item?.shlok}}</p>
+    <p class="arth">अर्थ - {{item?.arth}}</p>
+  </article>
+
+  <nav class="chapter-footer-nav" *ngIf="!isLoading && (hasPrev || hasNext)" aria-label="अध्याय नेव्हिगेशन">
+    <button type="button" class="footer-nav-btn" [disabled]="!hasPrev" (click)="goToPrev()">
+      ← {{ prevLabel || 'मागील अध्याय' }}
+    </button>
+    <button type="button" class="footer-nav-btn footer-nav-next" [disabled]="!hasNext" (click)="goToNext()">
+      {{ nextLabel || 'पुढील अध्याय' }} →
+    </button>
+  </nav>
 </main>
 <app-footer></app-footer>

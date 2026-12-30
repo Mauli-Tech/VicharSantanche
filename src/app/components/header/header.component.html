@@ -1,25 +1,47 @@
-<header class="site-header">
+<header class="site-header" [class.is-scrolled]="isScrolled">
   <nav class="navigation" aria-label="मुख्य नेव्हिगेशन">
-    <a class="brand" routerLink="/" aria-label="विचार संतांचे - मुख्यपृष्ठ">
+    <a class="brand" routerLink="/" aria-label="विचार संतांचे - मुख्यपृष्ठ" (click)="closeNavbar()">
       <img src="assets/logo.png" alt="विचार संतांचे" class="logo-img" />
     </a>
 
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-controls="primary-navigation"
-      [attr.aria-expanded]="isNavbarOpen"
-      [attr.aria-label]="isNavbarOpen ? 'मेन्यू बंद करा' : 'मेन्यू उघडा'"
-      (click)="toggleNavbar()">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    <div class="nav-right">
+      <div class="navigation-links" id="primary-navigation" [class.is-open]="isNavbarOpen">
+        <a routerLink="/gita" routerLinkActive="active" (click)="closeNavbar()">भगवद्गीता</a>
+        <a routerLink="/dnyaneshwari" routerLinkActive="active" (click)="closeNavbar()">ज्ञानेश्वरी</a>
+        <a routerLink="/shriramcharitmanas" routerLinkActive="active" (click)="closeNavbar()">श्रीरामचरितमानस</a>
+      </div>
 
-    <div class="navigation-links" id="primary-navigation" [class.is-open]="isNavbarOpen">
-      <a routerLink="/gita" routerLinkActive="active" (click)="closeNavbar()">भगवद्गीता</a>
-      <a routerLink="/dnyaneshwari" routerLinkActive="active" (click)="closeNavbar()">ज्ञानेश्वरी</a>
-      <a routerLink="/shriramcharitmanas" routerLinkActive="active" (click)="closeNavbar()">श्रीरामचरितमानस</a>
+      <button
+        type="button"
+        class="theme-toggle"
+        [class.is-dark]="isDarkMode$ | async"
+        (click)="toggleTheme()"
+        [attr.aria-pressed]="(isDarkMode$ | async) || false"
+        [attr.aria-label]="(isDarkMode$ | async) ? 'दिवसाचा प्रकाश मोड सुरू करा' : 'रात्रीचा सायं-दीप मोड सुरू करा'"
+        [attr.title]="(isDarkMode$ | async) ? 'दिवसाचा मोड' : 'सायं-दीप (रात्रीचा) मोड'">
+        <span class="theme-icon" aria-hidden="true">
+          <svg *ngIf="!(isDarkMode$ | async)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+          </svg>
+          <svg *ngIf="isDarkMode$ | async" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </span>
+      </button>
+
+      <button
+        class="menu-toggle"
+        [class.is-open]="isNavbarOpen"
+        type="button"
+        aria-controls="primary-navigation"
+        [attr.aria-expanded]="isNavbarOpen"
+        [attr.aria-label]="isNavbarOpen ? 'मेन्यू बंद करा' : 'मेन्यू उघडा'"
+        (click)="toggleNavbar()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </nav>
 </header>

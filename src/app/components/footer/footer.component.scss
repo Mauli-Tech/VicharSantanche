@@ -3,11 +3,26 @@
 }
 
 .site-footer {
-  background: #173d37;
+  position: relative;
+  overflow: hidden;
+  border-top: 2px solid rgba(231, 189, 114, .34);
+  background: linear-gradient(155deg, #13312c, #173d37 55%, #1d4a41);
   color: #fffaf0;
 }
 
+.footer-glow {
+  position: absolute;
+  top: -80px;
+  right: 12%;
+  width: 280px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 189, 114, .18), transparent 70%);
+  pointer-events: none;
+}
+
 .footer-main {
+  position: relative;
   display: grid;
   max-width: 1120px;
   grid-template-columns: 1.6fr 1fr 1fr;
@@ -34,9 +49,15 @@
 }
 
 .footer-brand .logo-img {
-  padding: .35rem;
-  border-radius: 8px;
-  background: var(--surface-color);
+  padding: .35rem .55rem;
+  border-radius: 10px;
+  background: #fffdf8;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+  transition: transform .3s ease;
+}
+
+.footer-brand:hover .logo-img {
+  transform: translateY(-2px);
 }
 
 .footer-group {
@@ -55,17 +76,19 @@
 
 .footer-group a,
 .footer-bottom a {
-  color: rgba(255, 250, 240, .84);
+  color: rgba(255, 250, 240, .86);
   text-decoration: none;
-  transition: color .2s ease;
+  transition: color .22s ease, transform .22s ease;
 }
 
 .footer-group a:hover,
 .footer-bottom a:hover {
-  color: #e7bd72;
+  color: #f3cf89;
+  transform: translateX(3px);
 }
 
 .footer-bottom {
+  position: relative;
   display: flex;
   min-height: 64px;
   align-items: center;

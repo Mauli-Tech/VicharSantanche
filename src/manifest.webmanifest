@@ -1,0 +1,22 @@
+{
+  "name": "विचार संतांचे — मराठी संतसाहित्य आणि आध्यात्मिक ग्रंथ",
+  "short_name": "विचार संतांचे",
+  "description": "भगवद्गीता, संत ज्ञानेश्वर महाराजांची ज्ञानेश्वरी आणि श्रीरामचरितमानस मराठीत वाचा.",
+  "lang": "mr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ee",
+  "theme_color": "#173d37",
+  "icons": [
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

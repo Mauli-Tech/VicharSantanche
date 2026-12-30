@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#255c50"/>
+      <stop offset="58%" stop-color="#173d37"/>
+      <stop offset="100%" stop-color="#0d2420"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#fff6d4" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#f2c46c" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#e7bd72" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff2c4"/>
+      <stop offset="45%" stop-color="#e7bd72"/>
+      <stop offset="100%" stop-color="#9e6d22"/>
+    </linearGradient>
+    <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8e3"/>
+      <stop offset="100%" stop-color="#e7bd72"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8e3"/>
+      <stop offset="100%" stop-color="#dfa952"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Circular Deep Emerald Medallion -->
+  <circle cx="256" cy="256" r="244" fill="url(#bg)"/>
+  <!-- Double Antique Gold Border -->
+  <circle cx="256" cy="256" r="236" fill="none" stroke="url(#goldRing)" stroke-width="14"/>
+  <circle cx="256" cy="256" r="216" fill="none" stroke="#f3d490" stroke-opacity="0.55" stroke-width="4"/>
+
+  <!-- Radiant Golden Light Halo behind Open Granth -->
+  <circle cx="256" cy="236" r="175" fill="url(#glow)"/>
+
+  <!-- Delicate Rising Sunbeams -->
+  <g stroke="#fff3c8" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round">
+    <line x1="256" y1="226" x2="256" y2="96"/>
+    <line x1="256" y1="230" x2="174" y2="122"/>
+    <line x1="256" y1="230" x2="338" y2="122"/>
+    <line x1="256" y1="238" x2="126" y2="176"/>
+    <line x1="256" y1="238" x2="386" y2="176"/>
+  </g>
+
+  <!-- Sacred Open Book / Granth Base Shadow -->
+  <ellipse cx="256" cy="368" rx="134" ry="20" fill="#091a17" fill-opacity="0.55"/>
+
+  <!-- Book Cover Spine -->
+  <path d="M96 346 Q176 322 256 356 Q336 322 416 346 L406 364 Q330 342 256 372 Q182 342 106 364 Z" fill="#8c5b1b" stroke="#f4d48e" stroke-width="3"/>
+
+  <!-- Left Open Page -->
+  <path d="M256 344 C210 314 146 312 102 332 L118 228 C162 212 218 218 256 248 Z" fill="url(#pageL)" stroke="#8c5b1b" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Right Open Page -->
+  <path d="M256 344 C302 314 366 312 410 332 L394 228 C350 212 294 218 256 248 Z" fill="url(#pageR)" stroke="#8c5b1b" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Subtle Golden Script Lines on Pages -->
+  <g stroke="#9b6a24" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round">
+    <path d="M142 256 Q188 248 232 266" fill="none"/>
+    <path d="M138 282 Q186 274 232 292" fill="none"/>
+    <path d="M134 308 Q182 300 228 316" fill="none"/>
+
+    <path d="M370 256 Q324 248 280 266" fill="none"/>
+    <path d="M374 282 Q326 274 280 292" fill="none"/>
+    <path d="M378 308 Q330 300 284 316" fill="none"/>
+  </g>
+
+  <!-- Center Diya Flame Spark above Book Spine -->
+  <path d="M256 146 Q278 184 256 212 Q234 184 256 146 Z" fill="#fff9e2"/>
+  <path d="M256 168 Q268 188 256 204 Q244 188 256 168 Z" fill="#f2b84b"/>
+
+  <!-- Floating Golden Star Sparks -->
+  <g fill="#fff5cf">
+    <circle cx="192" cy="168" r="6"/>
+    <circle cx="320" cy="168" r="6"/>
+    <circle cx="256" cy="116" r="7"/>
+  </g>
+</svg>

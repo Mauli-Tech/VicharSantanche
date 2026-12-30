@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="nightSky5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1f1c"/>
+      <stop offset="55%" stop-color="#173e37"/>
+      <stop offset="100%" stop-color="#2c6356"/>
+    </linearGradient>
+    <radialGradient id="moonGlow5" cx="62%" cy="32%" r="34%">
+      <stop offset="0%" stop-color="#fff8de" stop-opacity="0.98"/>
+      <stop offset="40%" stop-color="#e7bd72" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#e7bd72" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#nightSky5)"/>
+  <!-- Starry sky -->
+  <g fill="#fff2c8" fill-opacity="0.72">
+    <circle cx="95" cy="85" r="2.2"/><circle cx="190" cy="60" r="1.6"/><circle cx="290" cy="110" r="2"/>
+    <circle cx="670" cy="95" r="2.4"/><circle cx="725" cy="160" r="1.8"/><circle cx="145" cy="175" r="1.8"/>
+    <circle cx="385" cy="70" r="1.7"/><circle cx="595" cy="65" r="2.1"/>
+  </g>
+  <!-- Radiant full moon -->
+  <circle cx="495" cy="195" r="210" fill="url(#moonGlow5)"/>
+  <circle cx="495" cy="195" r="68" fill="#fff6d6"/>
+  <!-- Luminous arc of Hanuman's ocean leap -->
+  <path d="M120 395 Q360 95 620 280" fill="none" stroke="#f5cf82" stroke-width="4" stroke-dasharray="10 10" stroke-opacity="0.75"/>
+  <!-- Glowing figure leaping across the moon -->
+  <g transform="translate(475,185) rotate(-18)">
+    <circle cx="0" cy="0" r="40" fill="#e7bd72" fill-opacity="0.32"/>
+    <path d="M-32 14 Q0 -16 34 -4 L24 8 Q2 2 -14 22 Z" fill="#173d37"/>
+    <circle cx="18" cy="-12" r="9" fill="#173d37"/>
+    <path d="M-24 14 Q-52 26 -62 4" fill="none" stroke="#173d37" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Moonlit ocean waves -->
+  <path d="M0 435 Q160 408 320 435 Q480 462 640 435 Q720 422 800 435 L800 600 L0 600 Z" fill="#0d2924"/>
+  <path d="M0 480 Q200 452 400 485 Q600 518 800 480 L800 600 L0 600 Z" fill="#091d1a"/>
+  <ellipse cx="495" cy="490" rx="145" ry="18" fill="#f5d58e" fill-opacity="0.28"/>
+  <!-- Distant golden Lanka horizon -->
+  <path d="M620 435 L655 390 L690 412 L720 370 L752 412 L785 396 L800 435 Z" fill="#d9a54c" fill-opacity="0.78"/>
+  <!-- Ashoka blossoms in foreground corner -->
+  <g fill="#e7bd72" fill-opacity="0.85">
+    <circle cx="72" cy="525" r="14"/><circle cx="102" cy="542" r="11"/><circle cx="52" cy="552" r="10"/>
+  </g>
+</svg>

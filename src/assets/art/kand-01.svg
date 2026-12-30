@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13342e"/>
+      <stop offset="48%" stop-color="#22574a"/>
+      <stop offset="82%" stop-color="#d89b48"/>
+      <stop offset="100%" stop-color="#f3cf88"/>
+    </linearGradient>
+    <radialGradient id="sun1" cx="50%" cy="62%" r="36%">
+      <stop offset="0%" stop-color="#fff6d6" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#e7bd72" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#e7bd72" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="palace1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a4038"/>
+      <stop offset="100%" stop-color="#0d221e"/>
+    </linearGradient>
+    <linearGradient id="gold1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0be"/>
+      <stop offset="50%" stop-color="#e7bd72"/>
+      <stop offset="100%" stop-color="#a87328"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky1)"/>
+  <circle cx="400" cy="360" r="240" fill="url(#sun1)"/>
+  <!-- Sun rays -->
+  <g stroke="#fff0c2" stroke-opacity="0.22" stroke-width="2">
+    <line x1="400" y1="360" x2="120" y2="80"/>
+    <line x1="400" y1="360" x2="260" y2="30"/>
+    <line x1="400" y1="360" x2="400" y2="20"/>
+    <line x1="400" y1="360" x2="540" y2="30"/>
+    <line x1="400" y1="360" x2="680" y2="80"/>
+  </g>
+  <!-- Ayodhya palace spires -->
+  <path d="M0 470 L0 390 L60 390 L85 330 L110 390 L165 390 L195 310 L225 390 L290 390 L330 275 L370 330 L400 220 L430 330 L470 275 L510 390 L575 390 L605 310 L635 390 L690 390 L715 330 L740 390 L800 390 L800 470 Z" fill="url(#palace1)"/>
+  <!-- Palace spire finials -->
+  <g stroke="url(#gold1)" stroke-width="3" fill="none">
+    <line x1="400" y1="220" x2="400" y2="188"/>
+    <circle cx="400" cy="184" r="5" fill="#f7da92"/>
+    <line x1="330" y1="275" x2="330" y2="252"/>
+    <line x1="470" y1="275" x2="470" y2="252"/>
+  </g>
+  <!-- Golden palace windows -->
+  <g fill="#f5cf80" fill-opacity="0.72">
+    <rect x="392" y="345" width="16" height="28" rx="8"/>
+    <rect x="352" y="362" width="12" height="22" rx="6"/>
+    <rect x="436" y="362" width="12" height="22" rx="6"/>
+    <rect x="200" y="405" width="10" height="18" rx="5"/>
+    <rect x="590" y="405" width="10" height="18" rx="5"/>
+  </g>
+  <!-- Sarayu river foreground -->
+  <rect x="0" y="468" width="800" height="132" fill="#102b26"/>
+  <ellipse cx="400" cy="520" rx="220" ry="38" fill="#e7bd72" fill-opacity="0.18"/>
+  <!-- Festive golden cradle & glowing diyas -->
+  <g transform="translate(400,478)">
+    <path d="M-85 -18 Q0 42 85 -18" fill="none" stroke="url(#gold1)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-68 -14 Q0 28 68 -14 Z" fill="#2a5e51" stroke="url(#gold1)" stroke-width="3"/>
+    <circle cx="0" cy="-16" r="18" fill="#fff1c4" fill-opacity="0.85"/>
+    <circle cx="0" cy="-16" r="34" fill="#e7bd72" fill-opacity="0.25"/>
+  </g>
+  <!-- Floating clay diyas -->
+  <g>
+    <ellipse cx="170" cy="535" rx="22" ry="8" fill="#a86d24"/>
+    <path d="M170 505 Q179 522 170 532 Q161 522 170 505 Z" fill="#fff0b8"/>
+    <ellipse cx="630" cy="535" rx="22" ry="8" fill="#a86d24"/>
+    <path d="M630 505 Q639 522 630 532 Q621 522 630 505 Z" fill="#fff0b8"/>
+    <ellipse cx="280" cy="560" rx="16" ry="6" fill="#a86d24"/>
+    <path d="M280 538 Q286 550 280 558 Q274 550 280 538 Z" fill="#ffe9a6"/>
+    <ellipse cx="520" cy="560" rx="16" ry="6" fill="#a86d24"/>
+    <path d="M520 538 Q526 550 520 558 Q514 550 520 538 Z" fill="#ffe9a6"/>
+  </g>
+  <!-- Marigold toran garland along top -->
+  <path d="M0 15 Q200 72 400 22 Q600 72 800 15" fill="none" stroke="#e7bd72" stroke-width="3" stroke-opacity="0.7"/>
+  <g fill="#f0b650">
+    <circle cx="100" cy="40" r="8"/><circle cx="200" cy="48" r="9"/><circle cx="300" cy="39" r="8"/>
+    <circle cx="500" cy="39" r="8"/><circle cx="600" cy="48" r="9"/><circle cx="700" cy="40" r="8"/>
+  </g>
+</svg>

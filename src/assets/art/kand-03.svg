@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="forestSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#102c26"/>
+      <stop offset="50%" stop-color="#1f5446"/>
+      <stop offset="100%" stop-color="#c9a058"/>
+    </linearGradient>
+    <radialGradient id="sunBeam" cx="55%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.88"/>
+      <stop offset="48%" stop-color="#e7bd72" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e7bd72" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#forestSky)"/>
+  <circle cx="440" cy="195" r="260" fill="url(#sunBeam)"/>
+  <!-- Sunbeams through Panchavati trees -->
+  <polygon points="440,120 260,520 350,520" fill="#fff1c4" fill-opacity="0.1"/>
+  <polygon points="460,120 510,520 620,520" fill="#fff1c4" fill-opacity="0.09"/>
+  <!-- Ancient Banyan canopy -->
+  <g fill="#12362e">
+    <circle cx="130" cy="150" r="145"/>
+    <circle cx="265" cy="115" r="115"/>
+    <circle cx="685" cy="155" r="150"/>
+    <circle cx="570" cy="110" r="105"/>
+  </g>
+  <!-- Hanging banyan roots -->
+  <g stroke="#1b463b" stroke-width="5" stroke-opacity="0.8">
+    <line x1="120" y1="240" x2="115" y2="470"/>
+    <line x1="165" y1="250" x2="170" y2="455"/>
+    <line x1="655" y1="245" x2="660" y2="470"/>
+    <line x1="705" y1="240" x2="695" y2="465"/>
+  </g>
+  <!-- Godavari river & emerald bank -->
+  <path d="M0 440 Q260 400 520 438 Q680 462 800 432 L800 600 L0 600 Z" fill="#173e35"/>
+  <path d="M0 495 Q280 468 560 505 Q700 522 800 495 L800 600 L0 600 Z" fill="#0d2621"/>
+  <ellipse cx="440" cy="542" rx="190" ry="28" fill="#e7bd72" fill-opacity="0.22"/>
+  <!-- Peaceful Panchavati hermitage hut -->
+  <g transform="translate(360,368)">
+    <polygon points="0,-58 -92,10 92,10" fill="#c98d42" stroke="#f5d58e" stroke-width="2.5"/>
+    <rect x="-68" y="10" width="136" height="72" rx="4" fill="#2c4e43" stroke="#e7bd72" stroke-width="2"/>
+    <rect x="-18" y="34" width="36" height="48" rx="18" fill="#f7cf80" fill-opacity="0.88"/>
+  </g>
+  <!-- Golden deer silhouette in morning mist -->
+  <g transform="translate(565,442)" fill="#f0c878">
+    <ellipse cx="0" cy="0" rx="22" ry="11"/>
+    <path d="M14 -6 L24 -26 L34 -24 L24 -12 Z"/>
+    <line x1="-12" y1="8" x2="-15" y2="30" stroke="#f0c878" stroke-width="3.5"/>
+    <line x1="10" y1="8" x2="14" y2="30" stroke="#f0c878" stroke-width="3.5"/>
+    <path d="M24 -26 L20 -36 M24 -26 L30 -35" stroke="#fff0c0" stroke-width="2"/>
+  </g>
+</svg>

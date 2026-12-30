@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://vicharsantanche.netlify.app/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://vicharsantanche.netlify.app/gita</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://vicharsantanche.netlify.app/dnyaneshwari</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://vicharsantanche.netlify.app/shriramcharitmanas</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <!-- Bhagavad Gita 18 Adhyays -->
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/1</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/2</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/3</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/4</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/5</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/6</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/7</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/8</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/9</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/10</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/11</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/12</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/13</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/14</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/15</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/16</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/17</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/gita/adhyay/18</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Shri Dnyaneshwari 18 Adhyays -->
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/1</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/2</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/3</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/4</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/5</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/6</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/7</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/8</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/9</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/10</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/11</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/12</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/13</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/14</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/15</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/16</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/17</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/dnyaneshwari/adhyay/18</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Shri Ramcharitmanas 7 Kands -->
+  <url><loc>https://vicharsantanche.netlify.app/shriramcharitmanas/kand/1</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/shriramcharitmanas/kand/2</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/shriramcharitmanas/kand/3</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/shriramcharitmanas/kand/4</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/shriramcharitmanas/kand/5</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/shriramcharitmanas/kand/6</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vicharsantanche.netlify.app/shriramcharitmanas/kand/7</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+</urlset>

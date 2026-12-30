@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="ramRajya" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d2622"/>
+      <stop offset="52%" stop-color="#19443b"/>
+      <stop offset="100%" stop-color="#2c5d4e"/>
+    </linearGradient>
+    <radialGradient id="lampAura7" cx="50%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#fff0bc" stop-opacity="0.6"/>
+      <stop offset="55%" stop-color="#e7bd72" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#e7bd72" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#ramRajya)"/>
+  <circle cx="400" cy="330" r="290" fill="url(#lampAura7)"/>
+  <!-- Starlight & golden Deepavali sky -->
+  <g fill="#ffeeb8" fill-opacity="0.75">
+    <circle cx="110" cy="88" r="2.2"/><circle cx="240" cy="58" r="2"/><circle cx="350" cy="96" r="1.8"/>
+    <circle cx="470" cy="64" r="2.4"/><circle cx="620" cy="92" r="2"/><circle cx="710" cy="140" r="2.2"/>
+  </g>
+  <!-- Illuminated golden Ayodhya Grand Temple -->
+  <path d="M120 430 L120 340 L185 280 L250 340 L295 340 L340 240 L400 165 L460 240 L505 340 L550 340 L615 280 L680 340 L680 430 Z" fill="#13332d" stroke="#e7bd72" stroke-width="3"/>
+  <!-- Glowing temple lamps along arches -->
+  <g fill="#fff1be">
+    <circle cx="185" cy="272" r="5"/><circle cx="400" cy="156" r="7"/><circle cx="615" cy="272" r="5"/>
+    <circle cx="340" cy="234" r="5"/><circle cx="460" cy="234" r="5"/>
+  </g>
+  <!-- Luminous sanctum doorway -->
+  <path d="M368 430 L368 340 Q400 302 432 340 L432 430 Z" fill="#f7d383" fill-opacity="0.9"/>
+  <!-- Rows of Deepavali diyas illuminating ghat steps -->
+  <rect x="0" y="430" width="800" height="170" fill="#0d2420"/>
+  <g>
+    <ellipse cx="140" cy="490" rx="20" ry="7" fill="#b4792a"/>
+    <path d="M140 462 Q148 478 140 487 Q132 478 140 462 Z" fill="#fff2be"/>
+    <ellipse cx="270" cy="515" rx="22" ry="8" fill="#b4792a"/>
+    <path d="M270 484 Q279 502 270 512 Q261 502 270 484 Z" fill="#fff2be"/>
+    <ellipse cx="400" cy="532" rx="28" ry="10" fill="#b4792a"/>
+    <path d="M400 492 Q412 515 400 528 Q388 515 400 492 Z" fill="#fff7d4"/>
+    <ellipse cx="530" cy="515" rx="22" ry="8" fill="#b4792a"/>
+    <path d="M530 484 Q539 502 530 512 Q521 502 530 484 Z" fill="#fff2be"/>
+    <ellipse cx="660" cy="490" rx="20" ry="7" fill="#b4792a"/>
+    <path d="M660 462 Q668 478 660 487 Q652 478 660 462 Z" fill="#fff2be"/>
+  </g>
+</svg>

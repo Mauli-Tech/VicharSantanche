@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { DatabaseService } from 'src/app/services/database.service';
+import { ChapterItem, DataService } from 'src/app/services/data.service';
+import { SeoService } from 'src/app/services/seo.service';
 
 @Component({
   selector: 'app-gita-adhyay',
@@ -8,13 +8,31 @@ import { DatabaseService } from 'src/app/services/database.service';
   styleUrls: ['./gita-adhyay.component.scss']
 })
 export class GitaAdhyayComponent implements OnInit {
+  readonly chapters: ChapterItem[];
 
-  constructor(private router: Router) { }
-
-  ngOnInit(): void {
+  constructor(dataService: DataService, private seoService: SeoService) {
+    this.chapters = dataService.adhyayList;
   }
 
-  goToAdhyayPage(adhyay_no: number){
-    this.router.navigate([`gita/adhyay/${adhyay_no}`])
+  ngOnInit(): void {
+    this.seoService.update({
+      title: 'श्रीमद्भगवद्गीता मराठी (सर्व १८ अध्याय व अर्थ) | विचार संतांचे',
+      description: 'श्रीमद्भगवद्गीतेचे सर्व १८ अध्याय — अर्जुनविषादयोग, सांख्ययोग, कर्मयोग, भक्तियोग ते मोक्षसंन्यासयोग संस्कृत श्लोक आणि सोप्या मराठी अर्थासह वाचा.',
+      path: '/gita',
+      keywords: 'श्रीमद्भगवद्गीता मराठी, भगवद्गीता १८ अध्याय, Bhagavad Gita Marathi Shlok Arth, गीता श्लोक अर्थ, कर्मयोग, भक्तियोग, सांख्ययोग',
+      image: 'assets/art/book-gita.jpg',
+      type: 'book',
+      breadcrumbs: [
+        { name: 'मुख्यपृष्ठ', path: '/' },
+        { name: 'श्रीमद्भगवद्गीता', path: '/gita' }
+      ],
+      structuredData: {
+        '@type': 'Book',
+        name: 'श्रीमद्भगवद्गीता (मराठी अर्थ)',
+        alternateName: 'Bhagavad Gita in Marathi',
+        numberOfPages: 18,
+        description: 'महाभारतातील श्रीकृष्ण-अर्जुन संवादावर आधारित श्रीमद्भगवद्गीतेचे १८ अध्याय आणि मराठी अर्थ.'
+      }
+    });
   }
 }

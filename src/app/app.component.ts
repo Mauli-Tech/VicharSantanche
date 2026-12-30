@@ -1,42 +1,55 @@
 import { Component } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { routeAnimations } from './app.animations';
+import { SeoService } from './services/seo.service';
+import { ThemeService } from './services/theme.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  styleUrls: ['./app.component.scss'],
+  animations: [routeAnimations]
 })
 export class AppComponent {
   constructor(
     router: Router,
     activatedRoute: ActivatedRoute,
-    title: Title,
-    meta: Meta
+    seoService: SeoService,
+    // Initialize ThemeService on startup so saved dark/font preferences apply immediately
+    _themeService: ThemeService
   ) {
+    // Gracefully redirect legacy hash URLs (e.g. /#/gita -> /gita) so bookmarks never break
+    if (typeof window !== 'undefined' && window.location.hash.startsWith('#/')) {
+      const legacyPath = window.location.hash.slice(1);
+      router.navigateByUrl(legacyPath, { replaceUrl: true });
+    }
+
     router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
-      .subscribe(() => {
+      .subscribe((event) => {
         let route = activatedRoute;
         while (route.firstChild) {
           route = route.firstChild;
         }
 
-        const pageTitle = route.snapshot.data['pageTitle'];
-        const pageDescription = route.snapshot.data['pageDescription'];
+        const data = route.snapshot.data;
+        const pageTitle = data['pageTitle'];
+        const pageDescription = data['pageDescription'];
 
-        if (typeof pageTitle === 'string') {
-          title.setTitle(pageTitle);
-          meta.updateTag({ property: 'og:title', content: pageTitle });
-          meta.updateTag({ name: 'twitter:title', content: pageTitle });
-        }
-
-        if (typeof pageDescription === 'string') {
-          meta.updateTag({ name: 'description', content: pageDescription });
-          meta.updateTag({ property: 'og:description', content: pageDescription });
-          meta.updateTag({ name: 'twitter:description', content: pageDescription });
+        if (typeof pageTitle === 'string' && typeof pageDescription === 'string') {
+          seoService.update({
+            title: pageTitle,
+            description: pageDescription,
+            path: event.urlAfterRedirects || '/',
+            keywords: typeof data['pageKeywords'] === 'string' ? data['pageKeywords'] : undefined,
+            image: typeof data['pageImage'] === 'string' ? data['pageImage'] : undefined
+          });
         }
       });
+  }
+
+  prepareRoute(outlet: RouterOutlet): string {
+    return outlet?.activatedRouteData?.['animation'] || outlet?.activatedRoute?.snapshot?.url?.join('/') || 'root';
   }
 }

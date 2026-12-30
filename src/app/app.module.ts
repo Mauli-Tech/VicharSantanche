@@ -14,6 +14,13 @@ import { ShlokComponent } from './pages/shlok/shlok.component';
 import { ShriramcharitmanasKandComponent } from './pages/shriramcharitmanas-kand/shriramcharitmanas-kand.component';
 import { SopanComponent } from './pages/sopan/sopan.component';
 import { ChaupaiComponent } from './pages/chaupai/chaupai.component';
+import { Tilt3dDirective } from './shared/directives/tilt-3d.directive';
+import { RevealOnScrollDirective } from './shared/directives/reveal-on-scroll.directive';
+import { MagneticDirective } from './shared/directives/magnetic.directive';
+import { SwipeNavDirective } from './shared/directives/swipe-nav.directive';
+import { SacredCanvasComponent } from './shared/components/sacred-canvas/sacred-canvas.component';
+import { ReadingControlsComponent } from './shared/components/reading-controls/reading-controls.component';
+import { ReaderToolbarComponent } from './shared/components/reader-toolbar/reader-toolbar.component';
 
 @NgModule({
   declarations: [
@@ -27,7 +34,14 @@ import { ChaupaiComponent } from './pages/chaupai/chaupai.component';
     ShlokComponent,
     ShriramcharitmanasKandComponent,
     SopanComponent,
-    ChaupaiComponent
+    ChaupaiComponent,
+    Tilt3dDirective,
+    RevealOnScrollDirective,
+    MagneticDirective,
+    SwipeNavDirective,
+    SacredCanvasComponent,
+    ReadingControlsComponent,
+    ReaderToolbarComponent
   ],
   imports: [
     BrowserModule,

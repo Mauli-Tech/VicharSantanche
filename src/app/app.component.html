@@ -1,1 +1,4 @@
-<router-outlet></router-outlet>
+<app-reading-controls></app-reading-controls>
+<div class="route-stage" [@routeAnimations]="prepareRoute(outlet)">
+  <router-outlet #outlet="outlet"></router-outlet>
+</div>

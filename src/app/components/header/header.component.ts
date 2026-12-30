@@ -1,25 +1,49 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, NgZone, OnDestroy, OnInit } from '@angular/core';
+import { ThemeService } from 'src/app/services/theme.service';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss']
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent implements OnInit, OnDestroy {
+  isNavbarOpen = false;
+  isScrolled = false;
+  readonly isDarkMode$ = this.themeService.isDarkMode$;
 
-  constructor() { }
+  private boundScroll = () => this.onScroll();
+
+  constructor(private themeService: ThemeService, private ngZone: NgZone) {}
 
   ngOnInit(): void {
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('scroll', this.boundScroll, { passive: true });
+    });
+    this.onScroll();
   }
 
-  isNavbarOpen = false;
+  private onScroll(): void {
+    const nextScrolled = window.scrollY > 18;
+    if (nextScrolled !== this.isScrolled) {
+      this.ngZone.run(() => {
+        this.isScrolled = nextScrolled;
+      });
+    }
+  }
 
-  toggleNavbar() {
+  toggleNavbar(): void {
     this.isNavbarOpen = !this.isNavbarOpen;
   }
 
-  closeNavbar() {
+  closeNavbar(): void {
     this.isNavbarOpen = false;
   }
 
+  toggleTheme(): void {
+    this.themeService.toggleDarkMode();
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('scroll', this.boundScroll);
+  }
 }

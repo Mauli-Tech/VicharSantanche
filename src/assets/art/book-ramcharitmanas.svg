@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <!-- Sacred twilight-to-golden sunrise sky -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b2420"/>
+      <stop offset="30%" stop-color="#173f37"/>
+      <stop offset="56%" stop-color="#355b4a"/>
+      <stop offset="76%" stop-color="#c97e38"/>
+      <stop offset="92%" stop-color="#ecb968"/>
+      <stop offset="100%" stop-color="#f7dca0"/>
+    </linearGradient>
+
+    <!-- Divine golden Prabhamandal halo behind Lord Shri Ram -->
+    <radialGradient id="divineHalo" cx="50%" cy="38%" r="34%">
+      <stop offset="0%" stop-color="#fffbe6" stop-opacity="0.98"/>
+      <stop offset="28%" stop-color="#f9db90" stop-opacity="0.82"/>
+      <stop offset="60%" stop-color="#e3a048" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#e3a048" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff6d4"/>
+      <stop offset="38%" stop-color="#f0c774"/>
+      <stop offset="72%" stop-color="#c78c34"/>
+      <stop offset="100%" stop-color="#875516"/>
+    </linearGradient>
+
+    <linearGradient id="saffronRobe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6b95c"/>
+      <stop offset="52%" stop-color="#d97b2c"/>
+      <stop offset="100%" stop-color="#964614"/>
+    </linearGradient>
+
+    <linearGradient id="ramSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c5c63"/>
+      <stop offset="55%" stop-color="#1b4349"/>
+      <stop offset="100%" stop-color="#102b30"/>
+    </linearGradient>
+
+    <linearGradient id="palace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d443a"/>
+      <stop offset="100%" stop-color="#0b1f1b"/>
+    </linearGradient>
+
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#143a33"/>
+      <stop offset="100%" stop-color="#081a17"/>
+    </linearGradient>
+
+    <radialGradient id="diyaGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff7d0" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#f0b650" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#f0b650" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="lotus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff6e6"/>
+      <stop offset="55%" stop-color="#f3c3bc"/>
+      <stop offset="100%" stop-color="#cc7673"/>
+    </linearGradient>
+
+    <filter id="glowSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1200" height="900" fill="url(#sky)"/>
+
+  <!-- Soft Dawn Clouds -->
+  <g fill="#f8d898" fill-opacity="0.14">
+    <ellipse cx="210" cy="240" rx="230" ry="38"/>
+    <ellipse cx="990" cy="220" rx="240" ry="42"/>
+    <ellipse cx="280" cy="360" rx="190" ry="26"/>
+    <ellipse cx="920" cy="350" rx="200" ry="28"/>
+  </g>
+
+  <!-- Radiant Golden Prabhamandal Halo & Sunbeams -->
+  <circle cx="600" cy="340" r="370" fill="url(#divineHalo)"/>
+  <g stroke="#fff3c8" stroke-opacity="0.22" stroke-width="2.5">
+    <line x1="600" y1="340" x2="120" y2="60"/>
+    <line x1="600" y1="340" x2="320" y2="10"/>
+    <line x1="600" y1="340" x2="600" y2="0"/>
+    <line x1="600" y1="340" x2="880" y2="10"/>
+    <line x1="600" y1="340" x2="1080" y2="60"/>
+  </g>
+
+  <!-- Ornate Golden Halo Rings around Lord Ram's Crown -->
+  <g transform="translate(600,295)" fill="none" stroke="#fff0be">
+    <circle r="158" stroke-opacity="0.45" stroke-width="2.5"/>
+    <circle r="140" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="6 8"/>
+    <circle r="118" stroke-opacity="0.35" stroke-width="1.5"/>
+  </g>
+
+  <!-- Distant Ayodhya Temple Skyline flanking Lord Shri Ram -->
+  <path
+    d="M0 645 L0 555 L68 555 L105 480 L142 555 L205 555 L248 455 L292 555 L368 555 L410 492 L450 555 L750 555 L790 492 L832 555 L908 555 L952 455 L995 555 L1058 555 L1095 480 L1132 555 L1200 555 L1200 645 Z"
+    fill="url(#palace)"/>
+
+  <!-- Palace Golden Finials & Glowing Arches -->
+  <g fill="#f8d284" fill-opacity="0.78">
+    <rect x="240" y="566" width="16" height="28" rx="8"/>
+    <rect x="944" y="566" width="16" height="28" rx="8"/>
+    <rect x="98" y="572" width="14" height="24" rx="7"/>
+    <rect x="1088" y="572" width="14" height="24" rx="7"/>
+    <rect x="403" y="572" width="14" height="22" rx="7"/>
+    <rect x="783" y="572" width="14" height="22" rx="7"/>
+  </g>
+  <g stroke="url(#goldMetal)" stroke-width="2.8" fill="none">
+    <line x1="248" y1="455" x2="248" y2="426"/><circle cx="248" cy="422" r="4.5" fill="#fff0c0"/>
+    <line x1="952" y1="455" x2="952" y2="426"/><circle cx="952" cy="422" r="4.5" fill="#fff0c0"/>
+    <path d="M248 430 L276 437 L248 445 Z" fill="#e68936" stroke="none"/>
+    <path d="M952 430 L980 437 L952 445 Z" fill="#e68936" stroke="none"/>
+  </g>
+
+  <!-- Sarayu Emerald River Foreground -->
+  <rect x="0" y="642" width="1200" height="258" fill="url(#river)"/>
+  <line x1="0" y1="643" x2="1200" y2="643" stroke="#e7bd72" stroke-opacity="0.45" stroke-width="2"/>
+  <ellipse cx="600" cy="705" rx="340" ry="52" fill="#f2c46c" fill-opacity="0.16"/>
+
+  <!-- MAJESTIC LORD SHRI RAM (Centerpiece Devotional Figure with Mukut, Kodanda Bow & Quiver) -->
+  <g transform="translate(600,458)">
+    <!-- Golden Quiver of Arrows behind right shoulder -->
+    <g transform="translate(46,-118) rotate(18)">
+      <rect x="-12" y="-12" width="26" height="92" rx="8" fill="url(#goldMetal)" stroke="#6e4210" stroke-width="2"/>
+      <line x1="-5" y1="-12" x2="-10" y2="-46" stroke="#fff3c8" stroke-width="3"/>
+      <line x1="2" y1="-12" x2="2" y2="-52" stroke="#fff3c8" stroke-width="3"/>
+      <line x1="9" y1="-12" x2="14" y2="-46" stroke="#fff3c8" stroke-width="3"/>
+      <polygon points="-10,-52 -15,-42 -5,-42" fill="#f6c86e"/>
+      <polygon points="2,-58 -3,-48 7,-48" fill="#fff4cf"/>
+      <polygon points="14,-52 9,-42 19,-42" fill="#f6c86e"/>
+    </g>
+
+    <!-- Flowing Saffron Pitambara Shawl (Uttariya) billowing gracefully -->
+    <path
+      d="M-86 -78 C-148 -42, -162 56, -138 158 C-118 148, -96 105, -86 38 Z"
+      fill="url(#saffronRobe)"
+      stroke="#f5d48a"
+      stroke-width="2.5"/>
+    <path
+      d="M86 -78 C148 -42, 162 56, 138 158 C118 148, 96 105, 86 38 Z"
+      fill="url(#saffronRobe)"
+      stroke="#f5d48a"
+      stroke-width="2.5"/>
+
+    <!-- Regal Golden Kodanda Bow held upright on Lord Ram's left side -->
+    <g transform="translate(-112,-35)" filter="url(#glowSoft)">
+      <path
+        d="M8 -220 C-56 -165, -42 -95, -72 -25 C-84 0, -84 22, -72 48 C-42 118, -56 188, 8 242"
+        fill="none"
+        stroke="url(#goldMetal)"
+        stroke-width="11"
+        stroke-linecap="round"/>
+      <line x1="8" y1="-218" x2="8" y2="240" stroke="#fff4cf" stroke-width="2.2" stroke-opacity="0.88"/>
+      <circle cx="8" cy="-220" r="6" fill="#fff5d2"/>
+      <circle cx="8" cy="242" r="6" fill="#fff5d2"/>
+    </g>
+
+    <!-- Shoulders & Broad Royal Torso -->
+    <path
+      d="M-88 -74 Q-68 -108 0 -108 Q68 -108 88 -74 L102 48 Q74 68 58 64 L52 10 L44 76 L-44 76 L-52 10 L-58 64 Q-74 68 -102 48 Z"
+      fill="url(#ramSkin)"
+      stroke="#f2cd82"
+      stroke-opacity="0.55"
+      stroke-width="2"/>
+
+    <!-- Royal Golden Necklaces & Sacred Yajnopavita -->
+    <path d="M-42 -92 Q0 -52 42 -92" fill="none" stroke="url(#goldMetal)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-52 -84 Q0 -20 52 -84" fill="none" stroke="#fff4d2" stroke-width="4.5" stroke-dasharray="6 4"/>
+    <path d="M-58 -80 Q0 38 58 -80" fill="none" stroke="#f2ba5a" stroke-width="4" stroke-opacity="0.9"/>
+    <path d="M-38 -96 L46 66" stroke="#fff3cf" stroke-width="3" stroke-opacity="0.85"/>
+
+    <!-- Golden Armlets (Keyura) & Wrist Bracelets (Kankana) -->
+    <rect x="-98" y="-32" width="24" height="10" rx="5" fill="url(#goldMetal)" transform="rotate(8 -86 -27)"/>
+    <rect x="74" y="-32" width="24" height="10" rx="5" fill="url(#goldMetal)" transform="rotate(-8 86 -27)"/>
+
+    <!-- Left Hand holding Bow & Right Hand raised in Serene Abhaya Blessing Mudra -->
+    <circle cx="-94" cy="34" r="14" fill="url(#ramSkin)" stroke="#f0c878" stroke-width="2"/>
+    <g transform="translate(86,28)">
+      <circle cx="0" cy="0" r="18" fill="#fff3c6" fill-opacity="0.22"/>
+      <ellipse cx="0" cy="0" rx="14" ry="18" fill="url(#ramSkin)" stroke="#f5d58e" stroke-width="2"/>
+      <circle cx="0" cy="2" r="5" fill="#f7d383"/>
+    </g>
+
+    <!-- Flowing Royal Saffron Dhoti & Ornate Golden Kamarbandh Belt -->
+    <path
+      d="M-58 66 L58 66 L82 252 Q0 274 -82 252 Z"
+      fill="url(#saffronRobe)"
+      stroke="#f5d58e"
+      stroke-width="2.5"/>
+    <path d="M-42 74 Q0 142 42 74" fill="none" stroke="#fff2c2" stroke-width="3.5" stroke-opacity="0.72"/>
+    <rect x="-56" y="60" width="112" height="16" rx="8" fill="url(#goldMetal)" stroke="#7a4c12" stroke-width="2"/>
+
+    <!-- Neck & Serene Compassionate Face of Lord Shri Ram -->
+    <rect x="-18" y="-128" width="36" height="28" rx="10" fill="url(#ramSkin)"/>
+    <ellipse cx="0" cy="-164" rx="40" ry="48" fill="url(#ramSkin)" stroke="#f2cd82" stroke-opacity="0.55" stroke-width="1.8"/>
+
+    <!-- Flowing Dark Locks behind Ears & Golden Makara Kundala Earrings -->
+    <path d="M-38 -172 C-54 -146, -54 -116, -34 -96" fill="none" stroke="#0b1d20" stroke-width="10" stroke-linecap="round"/>
+    <path d="M38 -172 C54 -146, 54 -116, 34 -96" fill="none" stroke="#0b1d20" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="-41" cy="-152" r="7" fill="url(#goldMetal)"/>
+    <circle cx="41" cy="-152" r="7" fill="url(#goldMetal)"/>
+
+    <!-- Sacred White Vaishnava U-Tilak with Saffron Center on Forehead -->
+    <path d="M-6 -190 L-6 -174 Q0 -168 6 -174 L6 -190" fill="none" stroke="#fff9e6" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="-189" x2="0" y2="-173" stroke="#e65c2e" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Calm Lotus Eyes & Gentle Compassionate Smile -->
+    <path d="M-24 -166 Q-15 -172 -6 -166" fill="none" stroke="#fff4d6" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M6 -166 Q15 -172 24 -166" fill="none" stroke="#fff4d6" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M-11 -140 Q0 -132 11 -140" fill="none" stroke="#f5d58e" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Ornate Tall Golden Mukut (Royal Crown) -->
+    <path
+      d="M-42 -194 L-34 -244 L-18 -232 L0 -286 L18 -232 L34 -244 L42 -194 Z"
+      fill="url(#goldMetal)"
+      stroke="#fff3ca"
+      stroke-width="2"/>
+    <rect x="-44" y="-202" width="88" height="14" rx="7" fill="url(#goldMetal)" stroke="#7c4e14" stroke-width="1.8"/>
+    <circle cx="0" cy="-218" r="7" fill="#fff7d8"/>
+    <circle cx="0" cy="-292" r="6" fill="#fff9df"/>
+
+    <!-- Lotus Pedestal beneath Lord Ram -->
+    <g transform="translate(0,262)">
+      <ellipse cx="0" cy="18" rx="145" ry="26" fill="#17473c" stroke="#e7bd72" stroke-width="2.2"/>
+      <path d="M-95 10 Q-70 -26 -28 8 Z" fill="url(#lotus)"/>
+      <path d="M95 10 Q70 -26 28 8 Z" fill="url(#lotus)"/>
+      <path d="M-56 10 Q-32 -36 0 8 Z" fill="url(#lotus)"/>
+      <path d="M56 10 Q32 -36 0 8 Z" fill="url(#lotus)"/>
+      <path d="M-26 10 Q0 -40 26 10 Z" fill="#fff6e2"/>
+    </g>
+  </g>
+
+  <!-- Floating Glowing Brass Diyas in Foreground -->
+  <g>
+    <circle cx="240" cy="765" r="56" fill="url(#diyaGlow)"/>
+    <ellipse cx="240" cy="784" rx="32" ry="11" fill="#ab6d24" stroke="#f0c878" stroke-width="1.5"/>
+    <path d="M240 738 Q252 764 240 779 Q228 764 240 738 Z" fill="#fff8d8"/>
+
+    <circle cx="960" cy="765" r="56" fill="url(#diyaGlow)"/>
+    <ellipse cx="960" cy="784" rx="32" ry="11" fill="#ab6d24" stroke="#f0c878" stroke-width="1.5"/>
+    <path d="M960 738 Q972 764 960 779 Q948 764 960 738 Z" fill="#fff8d8"/>
+  </g>
+
+  <!-- Corner Floating Sparks -->
+  <g fill="#fff5cf">
+    <circle cx="170" cy="145" r="2.6" fill-opacity="0.8"/>
+    <circle cx="340" cy="105" r="3" fill-opacity="0.8"/>
+    <circle cx="860" cy="115" r="3" fill-opacity="0.8"/>
+    <circle cx="1040" cy="155" r="2.6" fill-opacity="0.8"/>
+    <circle cx="430" cy="240" r="2.4" fill-opacity="0.7"/>
+    <circle cx="770" cy="240" r="2.4" fill-opacity="0.7"/>
+  </g>
+</svg>

@@ -2,23 +2,65 @@
 
 <main class="library-page">
   <section class="hero" aria-labelledby="hero-title">
+    <app-sacred-canvas [particleCount]="52"></app-sacred-canvas>
+    <div class="hero-mesh" aria-hidden="true"></div>
+
     <div class="hero-copy">
-      <p class="eyebrow">ज्ञान • भक्ती • प्रेरणा</p>
-      <h1 id="hero-title">संतविचारांचा <span>अक्षय ठेवा</span></h1>
-      <p class="hero-description">
+      <p class="eyebrow hero-stagger" style="--stagger: 0">ज्ञान • भक्ती • प्रेरणा</p>
+      <h1 id="hero-title" class="hero-stagger" style="--stagger: 1">
+        संतविचारांचा <span class="gold-shimmer">अक्षय ठेवा</span>
+      </h1>
+      <p class="hero-description hero-stagger" style="--stagger: 2">
         भगवद्गीता, ज्ञानेश्वरी आणि श्रीरामचरितमानस यांतील जीवनाला दिशा देणारे विचार
         एका शांत, सहज वाचता येणाऱ्या डिजिटल ग्रंथालयात.
       </p>
-      <a class="hero-link" href="#grantha">ग्रंथ पाहा <span aria-hidden="true">↓</span></a>
+      <div class="hero-actions hero-stagger" style="--stagger: 3">
+        <a
+          class="hero-link"
+          href="#grantha"
+          appMagnetic
+          [magneticStrength]="0.22"
+          (click)="scrollToGrantha($event)">
+          <span>ग्रंथ पाहा</span>
+          <span class="hero-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a
+          class="hero-secondary-link"
+          routerLink="/gita"
+          appMagnetic
+          [magneticStrength]="0.18">
+          थेट वाचन सुरू करा <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <span class="hero-symbol">ॐ</span>
-      <span class="hero-caption">मननातून उमलणारे<br>जीवनज्ञान</span>
+
+    <div
+      class="hero-art-stage"
+      appTilt3d
+      [tiltMax]="16"
+      [tiltScale]="1.04"
+      [tiltPerspective]="900"
+      aria-hidden="true">
+      <div class="orbital-mandala">
+        <span class="orbit-ring ring-outer">
+          <i class="orbit-dot dot-top"></i>
+          <i class="orbit-dot dot-bottom"></i>
+        </span>
+        <span class="orbit-ring ring-mid">
+          <i class="orbit-dot dot-left"></i>
+          <i class="orbit-dot dot-right"></i>
+        </span>
+        <span class="orbit-ring ring-inner"></span>
+        <div class="mandala-core">
+          <span class="hero-symbol">ॐ</span>
+          <span class="hero-caption">मननातून उमलणारे<br>जीवनज्ञान</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="library-section" id="grantha" aria-labelledby="library-title">
-    <div class="section-heading">
+    <div class="section-heading" appReveal revealVariant="up">
       <div>
         <p class="eyebrow">डिजिटल ग्रंथालय</p>
         <h2 id="library-title">आपला पुढचा वाचनप्रवास</h2>
@@ -27,24 +69,102 @@
     </div>
 
     <div class="book-grid">
-      <a *ngFor="let book of books" class="book-card" [routerLink]="book.url">
+      <a
+        *ngFor="let book of books; let i = index"
+        class="book-card"
+        [routerLink]="book.url"
+        appTilt3d
+        [tiltMax]="9"
+        [tiltScale]="1.028"
+        appReveal
+        revealVariant="up"
+        [revealDelay]="i * 110">
+        <span class="card-glare" aria-hidden="true"></span>
+        <span class="book-spine" aria-hidden="true"></span>
         <div class="book-cover-wrap">
           <img [src]="book.cover" [alt]="book.title + ' ग्रंथाचे मुखपृष्ठ'" class="book-cover" loading="lazy" />
+          <div class="book-cover-scrim" aria-hidden="true"></div>
+          <span class="book-meta-chip">{{ book.meta }}</span>
           <span class="book-number" aria-hidden="true">{{ book.number }}</span>
         </div>
         <div class="book-content">
           <h3 class="book-title">{{ book.title }}</h3>
           <p class="book-description">{{ book.description }}</p>
-          <span class="read-link">वाचन सुरू करा <span aria-hidden="true">→</span></span>
+          <span class="read-link">
+            वाचन सुरू करा <span class="read-arrow" aria-hidden="true">→</span>
+          </span>
         </div>
       </a>
     </div>
   </section>
 
-  <aside class="closing-note">
+  <section class="seo-discovery-section" appReveal revealVariant="up" aria-labelledby="popular-reading-title">
+    <div class="discovery-grid">
+      <div class="discovery-card">
+        <p class="eyebrow">लोकप्रिय वाचन</p>
+        <h2 id="popular-reading-title">संतवाङ्मयातील प्रमुख अध्याय</h2>
+        <p class="discovery-text">
+          <strong>विचार संतांचे</strong> हे मराठी संतसाहित्य आणि सनातन आध्यात्मिक ग्रंथांचे शांत, मोफत डिजिटल ग्रंथालय आहे. येथे श्रीमद्‌भगवद्‌गीता, संत ज्ञानेश्वर महाराजांची श्री ज्ञानेश्वरी आणि गोस्वामी तुलसीदासांचे श्रीरामचरितमानस सोप्या मराठी अर्थासह वाचता येतात.
+        </p>
+        <div class="quick-chapter-pills">
+          <a routerLink="/gita/adhyay/2">गीता अध्याय २ • सांख्ययोग</a>
+          <a routerLink="/gita/adhyay/12">गीता अध्याय १२ • भक्तियोग</a>
+          <a routerLink="/gita/adhyay/18">गीता अध्याय १८ • मोक्षसंन्यासयोग</a>
+          <a routerLink="/dnyaneshwari/adhyay/1">ज्ञानेश्वरी अध्याय १</a>
+          <a routerLink="/dnyaneshwari/adhyay/18">ज्ञानेश्वरी अध्याय १८ (पसायदान)</a>
+          <a routerLink="/shriramcharitmanas/kand/5">श्रीरामचरितमानस • सुन्दरकाण्ड</a>
+        </div>
+      </div>
+
+      <div class="discovery-card">
+        <p class="eyebrow">माहिती</p>
+        <h2>वारंवार विचारले जाणारे प्रश्न</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>विचार संतांचे या वेबसाइटवर कोणते आध्यात्मिक ग्रंथ मराठीत वाचता येतात?</summary>
+            <p>या डिजिटल ग्रंथालयात श्रीमद्भगवद्गीतेचे सर्व १८ अध्याय (श्लोक व मराठी अर्थ), संत ज्ञानेश्वर महाराजांची श्री ज्ञानेश्वरी (ओव्या व भावार्थ) आणि गोस्वामी तुलसीदासांचे श्रीरामचरितमानस (७ काण्ड, सोपान व चौपाया) ऑनलाइन मोफत वाचता येतात.</p>
+          </details>
+          <details class="faq-item">
+            <summary>ज्ञानेश्वरी वाचताना संबंधित भगवद्गीतेचा श्लोकही दिसतो का?</summary>
+            <p>होय, श्री ज्ञानेश्वरीतील प्रत्येक ओवीसोबत जिथे नवीन श्लोक सुरू होतो तिथे भगवद्गीतेचा मूळ श्लोक आणि त्याचा मराठी अर्थ दिला आहे.</p>
+          </details>
+          <details class="faq-item">
+            <summary>भगवद्गीता, ज्ञानेश्वरी आणि श्रीरामचरितमानस यासाठी मोबाइल अ‍ॅप उपलब्ध आहे का?</summary>
+            <p>होय, Mauli Tech चे गीता, ज्ञानेश्वरी आणि श्रीरामचरितमानस साठी मोफत अँड्रॉइड मोबाइल अ‍ॅप्स Google Play Store वर उपलब्ध आहेत.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside
+    class="closing-note interactive-quote"
+    appReveal
+    revealVariant="scale"
+    appSwipeNav
+    (swipeNext)="nextQuote()"
+    (swipePrev)="prevQuote()"
+    aria-label="संतविचार चिंतन">
     <span class="note-mark" aria-hidden="true">✦</span>
-    <p>“विचार मनात रुजले, की जीवनाचा मार्ग उजळतो.”</p>
-    <span class="note-caption">संतवाङ्मयातून प्रेरणा घेऊया</span>
+    <div class="quote-stage" [class.is-switching]="isQuoteTransitioning">
+      <p class="quote-text">{{ activeQuote.text }}</p>
+      <span class="note-caption">{{ activeQuote.author }}</span>
+    </div>
+    <div class="quote-controls">
+      <button type="button" class="quote-nav-btn" (click)="prevQuote()" aria-label="मागील विचार">←</button>
+      <div class="quote-dots" role="tablist" aria-label="विचार निवडा">
+        <button
+          *ngFor="let q of quotes; let idx = index"
+          type="button"
+          class="quote-dot"
+          [class.is-active]="idx === activeQuoteIndex"
+          (click)="selectQuote(idx)"
+          [attr.aria-label]="'विचार ' + (idx + 1)"
+          [attr.aria-selected]="idx === activeQuoteIndex">
+        </button>
+      </div>
+      <button type="button" class="quote-nav-btn" (click)="nextQuote()" aria-label="पुढील विचार">→</button>
+    </div>
   </aside>
 </main>
 

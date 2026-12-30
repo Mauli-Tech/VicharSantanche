@@ -1,20 +1,72 @@
 <app-header></app-header>
-<main class="container adhyay" [attr.aria-busy]="isLoading">
-    <h1 class="heading">श्रीरामचरितमानस <br> {{kand_name}} <br> {{this.sopan_name}} </h1>
-    <div class="reader-loading" *ngIf="isLoading" role="status">
-        <span class="visually-hidden">चौपाया लोड होत आहेत...</span>
-        <div class="reader-skeleton" *ngFor="let placeholder of loadingPlaceholders" aria-hidden="true">
-            <span class="skeleton-line"></span>
-            <span class="skeleton-line short"></span>
-            <span class="skeleton-divider"></span>
-            <span class="skeleton-line"></span>
-        </div>
+<main
+  class="container adhyay reader-stage"
+  [attr.aria-busy]="isLoading"
+  appSwipeNav
+  (swipePrev)="goToPrev()"
+  (swipeNext)="goToNext()"
+  (swipeFeedback)="onSwipeFeedback($event)">
+  <app-reader-toolbar
+    [backLink]="'/shriramcharitmanas/kand/' + kand_no"
+    backLabel="सर्व सोपान"
+    [hasPrev]="hasPrev"
+    [hasNext]="true"
+    [prevLabel]="prevLabel"
+    [nextLabel]="nextLabel"
+    [swipeState]="swipeState"
+    [toastMessage]="toastMessage"
+    (prevClick)="goToPrev()"
+    (nextClick)="goToNext()">
+  </app-reader-toolbar>
+
+  <div class="reader-hero-art" *ngIf="kandMeta as meta" appTilt3d [tiltMax]="5" [tiltScale]="1.01">
+    <span class="card-glare" aria-hidden="true"></span>
+    <img [src]="meta.image" [alt]="meta.title" />
+    <div class="reader-hero-overlay">
+      <span class="reader-hero-eyebrow">श्रीरामचरितमानस • {{ meta.title }}</span>
+      <h1 class="reader-hero-title">{{ sopan_name || ('सोपान ' + sopan_no) }}</h1>
+      <p class="reader-hero-theme">{{ meta.subtitle }}</p>
     </div>
-    <p class="load-error" role="alert" *ngIf="loadError">{{loadError}}</p>
-    <p class="reader-empty" *ngIf="!isLoading && !loadError && !data?.length">या सोपानात चौपाया उपलब्ध नाहीत.</p>
-    <div class="shlok-container" *ngFor="let item of data; let i = index" [style.animation-delay]="(i % 8) * 45 + 'ms'">
-        <h3 class="shlok">{{item?.chaupai}}</h3>
-        <h4 class="arth" *ngIf="item?.arth">अर्थ - {{item?.arth}}</h4>
+  </div>
+  <h1 class="heading" *ngIf="!kandMeta">श्रीरामचरितमानस <br> {{kand_name}} <br> {{sopan_name}}</h1>
+
+  <p class="gesture-hint" *ngIf="!isLoading && data.length">
+    ← स्वाइप करा किंवा बाण की वापरा →
+  </p>
+
+  <div class="reader-loading" *ngIf="isLoading" role="status">
+    <span class="visually-hidden">चौपाया लोड होत आहेत...</span>
+    <div class="reader-skeleton" *ngFor="let placeholder of loadingPlaceholders" aria-hidden="true">
+      <span class="skeleton-line"></span>
+      <span class="skeleton-line short"></span>
+      <span class="skeleton-divider"></span>
+      <span class="skeleton-line"></span>
     </div>
+  </div>
+  <p class="load-error" role="alert" *ngIf="loadError">{{loadError}}</p>
+  <p class="reader-empty" *ngIf="!isLoading && !loadError && !data?.length">या सोपानात चौपाया उपलब्ध नाहीत.</p>
+
+  <article
+    class="shlok-container verse-card"
+    *ngFor="let item of data; let i = index"
+    [style.animation-delay]="(i % 8) * 45 + 'ms'">
+    <div class="verse-meta">
+      <span class="verse-chip">चौपाई {{ i + 1 }}</span>
+      <button type="button" class="copy-verse-btn" (click)="copyChaupai(item)" aria-label="चौपाई कॉपी करा" title="चौपाई कॉपी करा">
+        कॉपी
+      </button>
+    </div>
+    <p class="shlok">{{item?.chaupai}}</p>
+    <p class="arth" *ngIf="item?.arth">अर्थ - {{item?.arth}}</p>
+  </article>
+
+  <nav class="chapter-footer-nav" *ngIf="!isLoading && data.length" aria-label="सोपान नेव्हिगेशन">
+    <button type="button" class="footer-nav-btn" [disabled]="!hasPrev" (click)="goToPrev()">
+      ← {{ prevLabel || 'मागील सोपान' }}
+    </button>
+    <button type="button" class="footer-nav-btn footer-nav-next" (click)="goToNext()">
+      {{ nextLabel }} →
+    </button>
+  </nav>
 </main>
 <app-footer></app-footer>
