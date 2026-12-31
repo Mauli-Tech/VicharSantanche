@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { DataService, KandItem } from 'src/app/services/data.service';
 import { DatabaseService } from 'src/app/services/database.service';
+import { SearchStateService } from 'src/app/services/search-state.service';
 import { SeoService } from 'src/app/services/seo.service';
 import { SwipeFeedback } from 'src/app/shared/directives/swipe-nav.directive';
 
@@ -20,6 +21,7 @@ export class SopanComponent implements OnInit, OnDestroy {
   public loadError: string | null = null;
   public readonly loadingPlaceholders = [1, 2, 3];
   public swipeState: SwipeFeedback = { direction: null, progress: 0 };
+  public searchQuery = '';
 
   private routeSub?: Subscription;
 
@@ -28,7 +30,8 @@ export class SopanComponent implements OnInit, OnDestroy {
     private databaseService: DatabaseService,
     private dataService: DataService,
     private router: Router,
-    private seoService: SeoService
+    private seoService: SeoService,
+    private searchState: SearchStateService
   ) {}
 
   ngOnInit(): void {
@@ -126,6 +129,28 @@ export class SopanComponent implements OnInit, OnDestroy {
     } finally {
       this.isLoading = false;
     }
+  }
+
+  get filteredData(): any[] {
+    const q = this.searchQuery.trim().toLowerCase();
+    if (!q) {
+      return this.data;
+    }
+    return this.data.filter((item) =>
+      `${item?.sopan_no || ''} ${item?.sopan_name || ''}`.toLowerCase().includes(q)
+    );
+  }
+
+  onSearchInput(event: Event): void {
+    this.searchQuery = (event.target as HTMLInputElement).value;
+  }
+
+  clearSearch(): void {
+    this.searchQuery = '';
+  }
+
+  searchInRamcharitmanas(): void {
+    this.searchState.open('ramcharitmanas', this.searchQuery.trim());
   }
 
   openChaupaiPage(sopan_no: any): void {

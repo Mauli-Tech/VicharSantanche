@@ -39,10 +39,31 @@
     <p class="load-error" role="alert" *ngIf="loadError">{{loadError}}</p>
     <p class="reader-empty" *ngIf="!isLoading && !loadError && !data.length">या काण्डात सोपान उपलब्ध नाहीत.</p>
 
+    <div class="inline-search-bar compact-search-bar" *ngIf="!isLoading && data.length">
+      <div class="inline-search-input-wrap">
+        <span class="inline-search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          class="inline-search-input"
+          [value]="searchQuery"
+          (input)="onSearchInput($event)"
+          placeholder="या काण्डातील सोपान शोधा…"
+          aria-label="सोपान शोधा" />
+        <button type="button" class="inline-search-clear" *ngIf="searchQuery" (click)="clearSearch()" aria-label="शोध पुसा">✕</button>
+      </div>
+      <button type="button" class="inline-verse-search-btn" (click)="searchInRamcharitmanas()">
+        चौपायांमध्ये शोधा →
+      </button>
+    </div>
+
+    <p class="reader-empty" *ngIf="!isLoading && data.length && !filteredData.length">
+      “{{ searchQuery }}” शी जुळणारे सोपान सापडले नाहीत.
+    </p>
+
     <div class="sopan-list">
       <a
         class="sopan-con"
-        *ngFor="let item of data; let i = index"
+        *ngFor="let item of filteredData; let i = index"
         [routerLink]="['/shriramcharitmanas/kand', kand_no, item?.sopan_no]"
         appTilt3d
         [tiltMax]="5"

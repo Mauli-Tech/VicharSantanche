@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ChapterItem, DataService } from 'src/app/services/data.service';
+import { SearchStateService } from 'src/app/services/search-state.service';
 import { SeoService } from 'src/app/services/seo.service';
 
 @Component({
@@ -9,8 +10,13 @@ import { SeoService } from 'src/app/services/seo.service';
 })
 export class GitaAdhyayComponent implements OnInit {
   readonly chapters: ChapterItem[];
+  public searchQuery = '';
 
-  constructor(dataService: DataService, private seoService: SeoService) {
+  constructor(
+    private dataService: DataService,
+    private seoService: SeoService,
+    private searchState: SearchStateService
+  ) {
     this.chapters = dataService.adhyayList;
   }
 
@@ -34,5 +40,21 @@ export class GitaAdhyayComponent implements OnInit {
         description: 'महाभारतातील श्रीकृष्ण-अर्जुन संवादावर आधारित श्रीमद्भगवद्गीतेचे १८ अध्याय आणि मराठी अर्थ.'
       }
     });
+  }
+
+  get filteredChapters(): ChapterItem[] {
+    return this.chapters.filter((ch) => this.dataService.matchesChapter(ch, this.searchQuery));
+  }
+
+  onSearchInput(event: Event): void {
+    this.searchQuery = (event.target as HTMLInputElement).value;
+  }
+
+  clearSearch(): void {
+    this.searchQuery = '';
+  }
+
+  searchInGitaVerses(): void {
+    this.searchState.open('gita', this.searchQuery.trim());
   }
 }

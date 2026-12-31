@@ -4,6 +4,7 @@ import { Subscription } from 'rxjs';
 import { ChapterItem, DataService } from 'src/app/services/data.service';
 import { DatabaseService } from 'src/app/services/database.service';
 import { SeoService } from 'src/app/services/seo.service';
+import { ThemeService } from 'src/app/services/theme.service';
 import { SwipeFeedback } from 'src/app/shared/directives/swipe-nav.directive';
 
 @Component({
@@ -14,6 +15,7 @@ import { SwipeFeedback } from 'src/app/shared/directives/swipe-nav.directive';
 export class ShlokComponent implements OnInit, OnDestroy {
   public adhyay_no = 0;
   public data: any[] = [];
+  public filteredData: any[] = [];
   public adhyay_name = '';
   public chapterMeta?: ChapterItem;
   public isLoading = false;
@@ -21,8 +23,11 @@ export class ShlokComponent implements OnInit, OnDestroy {
   public readonly loadingPlaceholders = [1, 2, 3];
   public swipeState: SwipeFeedback = { direction: null, progress: 0 };
   public toastMessage = '';
+  public searchQuery = '';
+  public readonly readingMode$ = this.themeService.readingMode$;
 
   private routeSub?: Subscription;
+  private querySub?: Subscription;
   private toastTimer?: ReturnType<typeof setTimeout>;
 
   constructor(
@@ -30,10 +35,18 @@ export class ShlokComponent implements OnInit, OnDestroy {
     private router: Router,
     private databaseService: DatabaseService,
     private dataService: DataService,
-    private seoService: SeoService
+    private seoService: SeoService,
+    private themeService: ThemeService
   ) {}
 
   ngOnInit(): void {
+    this.querySub = this.route.queryParams.subscribe((qp) => {
+      if (typeof qp['q'] === 'string') {
+        this.searchQuery = qp['q'];
+        this.updateFilteredData();
+      }
+    });
+
     this.routeSub = this.route.params.subscribe((params) => {
       const nextAdhyay = Number(params['adhyay_no']);
       if (Number.isFinite(nextAdhyay) && nextAdhyay > 0) {
@@ -44,6 +57,27 @@ export class ShlokComponent implements OnInit, OnDestroy {
         this.getData(this.adhyay_no);
       }
     });
+  }
+
+  private updateFilteredData(): void {
+    const q = this.searchQuery.trim().toLowerCase();
+    if (!q) {
+      this.filteredData = this.data;
+      return;
+    }
+    this.filteredData = this.data.filter((item) =>
+      `${item?.shlok_no || ''} ${item?.shlok || ''} ${item?.arth || ''}`.toLowerCase().includes(q)
+    );
+  }
+
+  onSearchInput(event: Event): void {
+    this.searchQuery = (event.target as HTMLInputElement).value;
+    this.updateFilteredData();
+  }
+
+  clearSearch(): void {
+    this.searchQuery = '';
+    this.updateFilteredData();
   }
 
   private updateSeo(): void {
@@ -116,7 +150,7 @@ export class ShlokComponent implements OnInit, OnDestroy {
     }
   }
 
-  private showToast(message: string): void {
+  public showToast(message: string): void {
     this.toastMessage = message;
     if (this.toastTimer) {
       clearTimeout(this.toastTimer);
@@ -141,9 +175,11 @@ export class ShlokComponent implements OnInit, OnDestroy {
       }
 
       this.data = result;
+      this.updateFilteredData();
     } catch (error) {
       console.error(error);
       this.data = [];
+      this.filteredData = [];
       this.loadError = 'श्लोक लोड करताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.';
     } finally {
       this.isLoading = false;
@@ -152,6 +188,7 @@ export class ShlokComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.routeSub?.unsubscribe();
+    this.querySub?.unsubscribe();
     if (this.toastTimer) {
       clearTimeout(this.toastTimer);
     }

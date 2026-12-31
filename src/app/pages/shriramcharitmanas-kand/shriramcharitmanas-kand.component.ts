@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DataService, KandItem } from 'src/app/services/data.service';
+import { SearchStateService } from 'src/app/services/search-state.service';
 import { SeoService } from 'src/app/services/seo.service';
 
 @Component({
@@ -9,8 +10,13 @@ import { SeoService } from 'src/app/services/seo.service';
 })
 export class ShriramcharitmanasKandComponent implements OnInit {
   readonly kands: KandItem[];
+  public searchQuery = '';
 
-  constructor(dataService: DataService, private seoService: SeoService) {
+  constructor(
+    private dataService: DataService,
+    private seoService: SeoService,
+    private searchState: SearchStateService
+  ) {
     this.kands = dataService.kandList;
   }
 
@@ -37,5 +43,21 @@ export class ShriramcharitmanasKandComponent implements OnInit {
         description: 'प्रभू श्रीरामांच्या जीवनकथेचे वर्णन करणारे सात पवित्र काण्ड, सोपान आणि चौपाया.'
       }
     });
+  }
+
+  get filteredKands(): KandItem[] {
+    return this.kands.filter((k) => this.dataService.matchesKand(k, this.searchQuery));
+  }
+
+  onSearchInput(event: Event): void {
+    this.searchQuery = (event.target as HTMLInputElement).value;
+  }
+
+  clearSearch(): void {
+    this.searchQuery = '';
+  }
+
+  searchInRamcharitmanas(): void {
+    this.searchState.open('ramcharitmanas', this.searchQuery.trim());
   }
 }

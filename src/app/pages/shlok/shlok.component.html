@@ -1,14 +1,17 @@
 <app-header></app-header>
 <main
   class="container adhyay reader-stage"
+  [class.book-mode-active]="(readingMode$ | async) === 'book'"
   [attr.aria-busy]="isLoading"
   appSwipeNav
+  [swipeEnabled]="(readingMode$ | async) === 'scroll'"
   (swipePrev)="goToPrev()"
   (swipeNext)="goToNext()"
   (swipeFeedback)="onSwipeFeedback($event)">
   <app-reader-toolbar
     backLink="/gita"
     backLabel="सर्व अध्याय"
+    [showModeToggle]="true"
     [hasPrev]="hasPrev"
     [hasNext]="hasNext"
     [prevLabel]="prevLabel"
@@ -19,7 +22,13 @@
     (nextClick)="goToNext()">
   </app-reader-toolbar>
 
-  <div class="reader-hero-art" *ngIf="chapterMeta as meta" appTilt3d [tiltMax]="5" [tiltScale]="1.01">
+  <div
+    class="reader-hero-art"
+    [class.compact-book-hero]="(readingMode$ | async) === 'book'"
+    *ngIf="chapterMeta as meta"
+    appTilt3d
+    [tiltMax]="5"
+    [tiltScale]="1.01">
     <span class="card-glare" aria-hidden="true"></span>
     <img [src]="meta.image" [alt]="meta.label + ' - ' + meta.title" />
     <div class="reader-hero-overlay">
@@ -29,10 +38,6 @@
     </div>
   </div>
   <h1 class="heading" *ngIf="!chapterMeta">श्रीमद्‌भगवद्‌गीता <br> {{adhyay_name}}</h1>
-
-  <p class="gesture-hint" *ngIf="!isLoading && data.length">
-    ← स्वाइप करा किंवा बाण की वापरा →
-  </p>
 
   <div class="reader-loading" *ngIf="isLoading && !data.length" role="status">
     <span class="visually-hidden">श्लोक लोड होत आहेत...</span>
@@ -47,27 +52,83 @@
   <p class="load-error" role="alert" *ngIf="loadError">{{loadError}}</p>
   <p class="reader-empty" *ngIf="!isLoading && !loadError && !data.length">या अध्यायात श्लोक उपलब्ध नाहीत.</p>
 
-  <article
-    class="shlok-container verse-card"
-    *ngFor="let item of data; let i = index"
-    [style.animation-delay]="(i % 8) * 45 + 'ms'">
-    <div class="verse-meta">
-      <span class="verse-chip">श्लोक {{ item?.shlok_no || (i + 1) }}</span>
-      <button type="button" class="copy-verse-btn" (click)="copyVerse(item)" aria-label="श्लोक कॉपी करा" title="श्लोक कॉपी करा">
-        कॉपी
-      </button>
+  <div class="reader-inline-search" *ngIf="!isLoading && data.length">
+    <div class="inline-search-input-wrap">
+      <span class="inline-search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        class="inline-search-input"
+        [value]="searchQuery"
+        (input)="onSearchInput($event)"
+        placeholder="या अध्यायातील श्लोक, क्रमांक किंवा अर्थ शोधा…"
+        aria-label="या अध्यायात श्लोक शोधा" />
+      <button type="button" class="inline-search-clear" *ngIf="searchQuery" (click)="clearSearch()" aria-label="शोध पुसा">✕</button>
     </div>
-    <p class="shlok">{{item?.shlok}}</p>
-    <p class="arth">अर्थ - {{item?.arth}}</p>
-  </article>
+    <span class="search-match-count" *ngIf="searchQuery">
+      {{ filteredData.length }} / {{ data.length }} श्लोक
+    </span>
+  </div>
 
-  <nav class="chapter-footer-nav" *ngIf="!isLoading && (hasPrev || hasNext)" aria-label="अध्याय नेव्हिगेशन">
-    <button type="button" class="footer-nav-btn" [disabled]="!hasPrev" (click)="goToPrev()">
-      ← {{ prevLabel || 'मागील अध्याय' }}
-    </button>
-    <button type="button" class="footer-nav-btn footer-nav-next" [disabled]="!hasNext" (click)="goToNext()">
-      {{ nextLabel || 'पुढील अध्याय' }} →
-    </button>
-  </nav>
+  <p class="reader-empty" *ngIf="!isLoading && data.length && searchQuery && !filteredData.length">
+    “{{ searchQuery }}” साठी या अध्यायात श्लोक सापडले नाहीत.
+  </p>
+
+  <!-- Reusable Shlok Verse Template -->
+  <ng-template #shlokVerseTpl let-item let-i="index">
+    <div class="book-verse-item">
+      <div class="verse-meta">
+        <span class="verse-chip">श्लोक {{ item?.shlok_no || (i + 1) }}</span>
+        <button type="button" class="copy-verse-btn" (click)="copyVerse(item)" aria-label="श्लोक कॉपी करा" title="श्लोक कॉपी करा">
+          कॉपी
+        </button>
+      </div>
+      <p class="shlok">{{item?.shlok}}</p>
+      <p class="arth">अर्थ - {{item?.arth}}</p>
+    </div>
+  </ng-template>
+
+  <!-- BOOK / GRANTH MODE -->
+  <app-book-reader
+    *ngIf="(readingMode$ | async) === 'book' && filteredData.length"
+    [items]="filteredData"
+    [itemsPerPage]="2"
+    bookTitle="श्रीमद्‌भगवद्‌गीता"
+    [chapterTitle]="chapterMeta ? (chapterMeta.label + ' • ' + chapterMeta.title) : adhyay_name"
+    [chapterTheme]="chapterMeta?.theme || ''"
+    [chapterImage]="chapterMeta?.image || ''"
+    verseUnitLabel="श्लोक"
+    [bookmarkKey]="'gita-' + adhyay_no"
+    [hasPrevChapter]="hasPrev"
+    [hasNextChapter]="hasNext"
+    [prevChapterLabel]="prevLabel || 'मागील अध्याय'"
+    [nextChapterLabel]="nextLabel || 'पुढील अध्याय'"
+    [itemTemplate]="shlokVerseTpl"
+    (prevChapter)="goToPrev()"
+    (nextChapter)="goToNext()"
+    (bookmarkToast)="showToast($event)">
+  </app-book-reader>
+
+  <!-- SCROLL MODE -->
+  <ng-container *ngIf="(readingMode$ | async) === 'scroll'">
+    <p class="gesture-hint" *ngIf="!isLoading && filteredData.length">
+      ← स्वाइप करा किंवा बाण की वापरा →
+    </p>
+
+    <article
+      class="shlok-container verse-card"
+      *ngFor="let item of filteredData; let i = index"
+      [style.animation-delay]="(i % 8) * 45 + 'ms'">
+      <ng-container *ngTemplateOutlet="shlokVerseTpl; context: { $implicit: item, index: i }"></ng-container>
+    </article>
+
+    <nav class="chapter-footer-nav" *ngIf="!isLoading && (hasPrev || hasNext)" aria-label="अध्याय नेव्हिगेशन">
+      <button type="button" class="footer-nav-btn" [disabled]="!hasPrev" (click)="goToPrev()">
+        ← {{ prevLabel || 'मागील अध्याय' }}
+      </button>
+      <button type="button" class="footer-nav-btn footer-nav-next" [disabled]="!hasNext" (click)="goToNext()">
+        {{ nextLabel || 'पुढील अध्याय' }} →
+      </button>
+    </nav>
+  </ng-container>
 </main>
 <app-footer></app-footer>

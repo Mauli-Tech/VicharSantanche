@@ -20,10 +20,31 @@
     </div>
   </section>
 
+  <div class="inline-search-bar" appReveal revealVariant="up">
+    <div class="inline-search-input-wrap">
+      <span class="inline-search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        class="inline-search-input"
+        [value]="searchQuery"
+        (input)="onSearchInput($event)"
+        placeholder="काण्ड शोधा… (उदा. सुन्दरकाण्ड, हनुमान, अयोध्या)"
+        aria-label="श्रीरामचरितमानस काण्ड शोधा" />
+      <button type="button" class="inline-search-clear" *ngIf="searchQuery" (click)="clearSearch()" aria-label="शोध पुसा">✕</button>
+    </div>
+    <button type="button" class="inline-verse-search-btn" (click)="searchInRamcharitmanas()">
+      सोपान व चौपायांमध्ये शोधा →
+    </button>
+  </div>
+
+  <p class="reader-empty" *ngIf="!filteredKands.length">
+    “{{ searchQuery }}” शी जुळणारे काण्ड सापडले नाही. सोपान व चौपायांमध्ये शोधण्यासाठी वरील बटणावर क्लिक करा.
+  </p>
+
   <section class="chapter-grid kand-grid" aria-label="श्रीरामचरितमानस सात काण्ड">
     <a
       class="chapter-card"
-      *ngFor="let kand of kands; let i = index"
+      *ngFor="let kand of filteredKands; let i = index"
       [routerLink]="['/shriramcharitmanas/kand', kand.no]"
       appTilt3d
       [tiltMax]="10"

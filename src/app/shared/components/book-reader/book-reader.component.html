@@ -1,0 +1,246 @@
+<section
+  class="granth-book-scene"
+  *ngIf="pages.length"
+  appSwipeNav
+  (swipePrev)="turnPrev()"
+  (swipeNext)="turnNext()"
+  (swipeFeedback)="onSwipeFeedback($event)"
+  aria-label="ग्रंथ वाचन अनुभव">
+
+  <!-- Resume Bookmark Pill (when saved on a different page) -->
+  <div class="bookmark-resume-bar" *ngIf="savedBookmarkStep !== null && savedBookmarkStep !== currentStep">
+    <button type="button" class="bookmark-resume-btn" (click)="jumpToBookmark()">
+      <span aria-hidden="true">🔖</span>
+      <span>बुकमार्क केलेल्या पृष्ठ {{ savedBookmarkLabel }} वर जा →</span>
+    </button>
+  </div>
+
+  <!-- 3D Cloth-Bound Open Book Shell -->
+  <div class="granth-book-cover" [class.single-page-mode]="!isSpread">
+    <!-- Decorative Stacked Paper Edges -->
+    <span class="book-stack-edge edge-left" *ngIf="isSpread" aria-hidden="true"></span>
+    <span class="book-stack-edge edge-right" aria-hidden="true"></span>
+
+    <!-- Silk Bookmark Ribbon draped from top spine -->
+    <button
+      type="button"
+      class="silk-bookmark-ribbon"
+      [class.is-saved]="isCurrentBookmarked"
+      (click)="toggleBookmark()"
+      [attr.aria-pressed]="isCurrentBookmarked"
+      [attr.title]="isCurrentBookmarked ? 'बुकमार्क काढा' : 'हे पान बुकमार्क करा'"
+      [attr.aria-label]="isCurrentBookmarked ? 'बुकमार्क काढा' : 'हे पान बुकमार्क करा'">
+      <span class="ribbon-emblem" aria-hidden="true">{{ isCurrentBookmarked ? '✦' : '✧' }}</span>
+    </button>
+
+    <div class="granth-book-spread" [class.is-flipping]="isFlipping">
+      <!-- Center Spine Fold Shadow (Desktop Spread) -->
+      <div class="book-center-gutter" *ngIf="isSpread" aria-hidden="true"></div>
+
+      <!-- 3D Animated Turning Page Overlay -->
+      <div
+        class="book-flip-leaf"
+        *ngIf="isFlipping"
+        [class.flip-next]="flipDirection === 'next'"
+        [class.flip-prev]="flipDirection === 'prev'"
+        aria-hidden="true">
+        <div class="flip-leaf-face flip-leaf-front"></div>
+        <div class="flip-leaf-face flip-leaf-back"></div>
+      </div>
+
+      <!-- LEFT PAGE (Desktop 2-page spread only) -->
+      <div class="book-page book-page-left" *ngIf="isSpread">
+        <div class="page-ornament-frame">
+          <span class="frame-corner tl" aria-hidden="true">❖</span>
+          <span class="frame-corner tr" aria-hidden="true">❖</span>
+          <span class="frame-corner bl" aria-hidden="true">❖</span>
+          <span class="frame-corner br" aria-hidden="true">❖</span>
+
+          <header class="page-running-head">
+            <span>{{ bookTitle }}</span>
+            <span class="running-divider" aria-hidden="true">•</span>
+            <span>विचार संतांचे</span>
+          </header>
+
+          <!-- Illustrated Opening Frontispiece on Spread 0 -->
+          <div class="page-frontispiece" *ngIf="showFrontispieceOnLeft">
+            <div class="frontispiece-medallion" *ngIf="chapterImage">
+              <img [src]="chapterImage" [alt]="chapterTitle" />
+            </div>
+            <p class="frontispiece-grantha">{{ bookTitle }}</p>
+            <h2 class="frontispiece-title">{{ chapterTitle }}</h2>
+            <p class="frontispiece-theme" *ngIf="chapterTheme">{{ chapterTheme }}</p>
+            <div class="frontispiece-divider" aria-hidden="true">── ✦ ──</div>
+            <p class="frontispiece-stats">
+              एकूण {{ totalVersesLabel }} {{ verseUnitLabel }} • {{ totalPagesLabel }} पृष्ठे
+            </p>
+            <p class="frontispiece-cue">पान उलटण्यासाठी बाण की किंवा उजव्या कोपऱ्यावर क्लिक करा →</p>
+          </div>
+
+          <!-- Regular Left Verses (Spreads 1+) -->
+          <div class="page-verses" *ngIf="!showFrontispieceOnLeft && leftPage">
+            <div
+              class="book-verse-slot"
+              *ngFor="let item of leftPage.items; let idx = index; let last = last">
+              <ng-container
+                *ngTemplateOutlet="itemTemplate; context: { $implicit: item, index: leftPage.startIndex + idx }">
+              </ng-container>
+              <div class="book-verse-ornament" *ngIf="!last" aria-hidden="true">✦</div>
+            </div>
+          </div>
+
+          <footer class="page-folio">
+            <span *ngIf="leftPageNumber">॥ {{ leftPageNumber }} ॥</span>
+            <span *ngIf="!leftPageNumber">॥ श्री ॥</span>
+          </footer>
+
+          <!-- Interactive Bottom-Left Page Corner Curl -->
+          <button
+            type="button"
+            class="page-corner-curl curl-left"
+            *ngIf="canGoPrevPage || hasPrevChapter"
+            (click)="turnPrev()"
+            [attr.aria-label]="canGoPrevPage ? 'मागील पान' : prevChapterLabel"
+            [attr.title]="canGoPrevPage ? 'मागील पान' : prevChapterLabel">
+            <span class="curl-hint" aria-hidden="true">←</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT PAGE (Desktop right leaf / Mobile primary leaf) -->
+      <div class="book-page book-page-right">
+        <div class="page-ornament-frame">
+          <span class="frame-corner tl" aria-hidden="true">❖</span>
+          <span class="frame-corner tr" aria-hidden="true">❖</span>
+          <span class="frame-corner bl" aria-hidden="true">❖</span>
+          <span class="frame-corner br" aria-hidden="true">❖</span>
+
+          <header class="page-running-head">
+            <span>{{ chapterTitle }}</span>
+          </header>
+
+          <div class="page-verses" *ngIf="rightPage; else closingLeaf">
+            <div
+              class="book-verse-slot"
+              *ngFor="let item of rightPage.items; let idx = index; let last = last">
+              <ng-container
+                *ngTemplateOutlet="itemTemplate; context: { $implicit: item, index: rightPage.startIndex + idx }">
+              </ng-container>
+              <div class="book-verse-ornament" *ngIf="!last" aria-hidden="true">✦</div>
+            </div>
+          </div>
+
+          <!-- Graceful Closing Colophon Leaf when Right Page is past the last verse -->
+          <ng-template #closingLeaf>
+            <div class="page-closing-colophon">
+              <span class="colophon-symbol" aria-hidden="true">ॐ</span>
+              <p class="colophon-title">{{ chapterTitle }} समाप्त</p>
+              <p class="colophon-sub">चिंतन व मनन केल्याबद्दल धन्यवाद.</p>
+              <button
+                type="button"
+                class="colophon-next-btn"
+                *ngIf="hasNextChapter"
+                (click)="nextChapter.emit()">
+                {{ nextChapterLabel }} उघडा →
+              </button>
+            </div>
+          </ng-template>
+
+          <footer class="page-folio">
+            <span>॥ {{ rightPageNumber }} ॥</span>
+          </footer>
+
+          <!-- Mobile Left Corner Curl (since there is no separate left page on mobile) -->
+          <button
+            type="button"
+            class="page-corner-curl curl-left"
+            *ngIf="!isSpread && (canGoPrevPage || hasPrevChapter)"
+            (click)="turnPrev()"
+            [attr.aria-label]="canGoPrevPage ? 'मागील पान' : prevChapterLabel"
+            [attr.title]="canGoPrevPage ? 'मागील पान' : prevChapterLabel">
+            <span class="curl-hint" aria-hidden="true">←</span>
+          </button>
+
+          <!-- Interactive Bottom-Right Page Corner Curl -->
+          <button
+            type="button"
+            class="page-corner-curl curl-right"
+            *ngIf="canGoNextPage || hasNextChapter"
+            (click)="turnNext()"
+            [attr.aria-label]="canGoNextPage ? 'पुढील पान' : nextChapterLabel"
+            [attr.title]="canGoNextPage ? 'पुढील पान' : nextChapterLabel">
+            <span class="curl-hint" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tactile Book Deck Controls: Page Turn + Scrubber + Sound Toggle -->
+  <div class="book-deck-controls">
+    <button
+      type="button"
+      class="deck-turn-btn"
+      [disabled]="!canGoPrevPage && !hasPrevChapter"
+      (click)="turnPrev()">
+      ← {{ canGoPrevPage ? 'मागील पान' : prevChapterLabel }}
+    </button>
+
+    <div class="deck-center">
+      <span class="deck-progress-label">{{ progressLabel }}</span>
+      <input
+        *ngIf="totalSteps > 1"
+        type="range"
+        class="book-page-scrubber"
+        [min]="0"
+        [max]="totalSteps - 1"
+        [value]="currentStep"
+        (input)="onScrubChange($event)"
+        aria-label="पृष्ठ निवडा" />
+      <div class="deck-micro-actions">
+        <button
+          type="button"
+          class="deck-chip-btn"
+          [class.is-active]="pageSound$ | async"
+          (click)="toggleSound()"
+          [attr.aria-pressed]="(pageSound$ | async) || false">
+          <span aria-hidden="true">{{ (pageSound$ | async) ? '🔊' : '🔇' }}</span>
+          <span>पानाचा आवाज</span>
+        </button>
+        <button
+          type="button"
+          class="deck-chip-btn"
+          [class.is-active]="isCurrentBookmarked"
+          (click)="toggleBookmark()">
+          <span aria-hidden="true">🔖</span>
+          <span>{{ isCurrentBookmarked ? 'बुकमार्क केले' : 'बुकमार्क' }}</span>
+        </button>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="deck-turn-btn deck-turn-next"
+      [disabled]="!canGoNextPage && !hasNextChapter"
+      (click)="turnNext()">
+      {{ canGoNextPage ? 'पुढील पान' : nextChapterLabel }} →
+    </button>
+  </div>
+
+  <!-- Live Swipe Edge Indicator -->
+  <div
+    class="swipe-edge-indicator swipe-left"
+    *ngIf="swipeState.direction === 'prev' && (canGoPrevPage || hasPrevChapter) && swipeState.progress > 0.14"
+    [style.opacity]="swipeState.progress"
+    aria-hidden="true">
+    ← {{ canGoPrevPage ? 'मागील पान' : prevChapterLabel }}
+  </div>
+
+  <div
+    class="swipe-edge-indicator swipe-right"
+    *ngIf="swipeState.direction === 'next' && (canGoNextPage || hasNextChapter) && swipeState.progress > 0.14"
+    [style.opacity]="swipeState.progress"
+    aria-hidden="true">
+    {{ canGoNextPage ? 'पुढील पान' : nextChapterLabel }} →
+  </div>
+</section>

@@ -13,6 +13,20 @@
 
       <button
         type="button"
+        class="search-trigger-btn"
+        (click)="openSearch()"
+        aria-label="सर्व ग्रंथांमध्ये शोधा (Ctrl+K)"
+        title="शोधा (Ctrl+K / ⌘K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="search-trigger-label">शोधा</span>
+        <kbd class="search-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+
+      <button
+        type="button"
         class="theme-toggle"
         [class.is-dark]="isDarkMode$ | async"
         (click)="toggleTheme()"

@@ -4,6 +4,7 @@ import { Subscription } from 'rxjs';
 import { DataService, KandItem } from 'src/app/services/data.service';
 import { DatabaseService } from 'src/app/services/database.service';
 import { SeoService } from 'src/app/services/seo.service';
+import { ThemeService } from 'src/app/services/theme.service';
 import { SwipeFeedback } from 'src/app/shared/directives/swipe-nav.directive';
 
 @Component({
@@ -15,6 +16,7 @@ export class ChaupaiComponent implements OnInit, OnDestroy {
   public kand_no = 0;
   public sopan_no = 0;
   public data: any[] = [];
+  public filteredData: any[] = [];
   public kand_name = '';
   public sopan_name = '';
   public kandMeta?: KandItem;
@@ -23,8 +25,11 @@ export class ChaupaiComponent implements OnInit, OnDestroy {
   public readonly loadingPlaceholders = [1, 2, 3];
   public swipeState: SwipeFeedback = { direction: null, progress: 0 };
   public toastMessage = '';
+  public searchQuery = '';
+  public readonly readingMode$ = this.themeService.readingMode$;
 
   private routeSub?: Subscription;
+  private querySub?: Subscription;
   private toastTimer?: ReturnType<typeof setTimeout>;
 
   constructor(
@@ -32,10 +37,18 @@ export class ChaupaiComponent implements OnInit, OnDestroy {
     private databaseService: DatabaseService,
     private dataService: DataService,
     private router: Router,
-    private seoService: SeoService
+    private seoService: SeoService,
+    private themeService: ThemeService
   ) {}
 
   ngOnInit(): void {
+    this.querySub = this.route.queryParams.subscribe((qp) => {
+      if (typeof qp['q'] === 'string') {
+        this.searchQuery = qp['q'];
+        this.updateFilteredData();
+      }
+    });
+
     this.routeSub = this.route.params.subscribe((params) => {
       const nextKand = Number(params['kand_no']);
       const nextSopan = Number(params['sopan_no']);
@@ -48,6 +61,27 @@ export class ChaupaiComponent implements OnInit, OnDestroy {
         this.getData(this.sopan_no);
       }
     });
+  }
+
+  private updateFilteredData(): void {
+    const q = this.searchQuery.trim().toLowerCase();
+    if (!q) {
+      this.filteredData = this.data || [];
+      return;
+    }
+    this.filteredData = (this.data || []).filter((item) =>
+      `${item?.chaupai || ''} ${item?.arth || ''}`.toLowerCase().includes(q)
+    );
+  }
+
+  onSearchInput(event: Event): void {
+    this.searchQuery = (event.target as HTMLInputElement).value;
+    this.updateFilteredData();
+  }
+
+  clearSearch(): void {
+    this.searchQuery = '';
+    this.updateFilteredData();
   }
 
   private updateSeo(): void {
@@ -105,7 +139,7 @@ export class ChaupaiComponent implements OnInit, OnDestroy {
     }
   }
 
-  private showToast(message: string): void {
+  public showToast(message: string): void {
     this.toastMessage = message;
     if (this.toastTimer) {
       clearTimeout(this.toastTimer);
@@ -135,11 +169,13 @@ export class ChaupaiComponent implements OnInit, OnDestroy {
       }
 
       this.data = chaupaiResult;
+      this.updateFilteredData();
       this.sopan_name = sopanResult[0]?.sopan_name || '';
       this.updateSeo();
     } catch (error) {
       console.error(error);
       this.data = [];
+      this.filteredData = [];
       this.loadError = 'चौपाया लोड करताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.';
     } finally {
       this.isLoading = false;
@@ -148,6 +184,7 @@ export class ChaupaiComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.routeSub?.unsubscribe();
+    this.querySub?.unsubscribe();
     if (this.toastTimer) {
       clearTimeout(this.toastTimer);
     }

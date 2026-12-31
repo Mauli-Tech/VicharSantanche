@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { ThemeService } from 'src/app/services/theme.service';
+import { ReadingMode, ThemeService } from 'src/app/services/theme.service';
 import { SwipeFeedback } from '../../directives/swipe-nav.directive';
 
 @Component({
@@ -12,6 +12,27 @@ import { SwipeFeedback } from '../../directives/swipe-nav.directive';
       </a>
 
       <div class="toolbar-actions">
+        <div class="mode-switcher" *ngIf="showModeToggle" role="group" aria-label="वाचन पद्धत">
+          <button
+            type="button"
+            class="mode-btn"
+            [class.is-active]="(readingMode$ | async) === 'book'"
+            (click)="setMode('book')"
+            [attr.aria-pressed]="(readingMode$ | async) === 'book'">
+            <span aria-hidden="true">📖</span>
+            <span>ग्रंथ</span>
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            [class.is-active]="(readingMode$ | async) === 'scroll'"
+            (click)="setMode('scroll')"
+            [attr.aria-pressed]="(readingMode$ | async) === 'scroll'">
+            <span aria-hidden="true">📜</span>
+            <span>स्क्रोल</span>
+          </button>
+        </div>
+
         <div class="font-controls" role="group" aria-label="अक्षराचा आकार">
           <button
             type="button"
@@ -91,6 +112,7 @@ import { SwipeFeedback } from '../../directives/swipe-nav.directive';
 export class ReaderToolbarComponent {
   @Input() backLink = '/';
   @Input() backLabel = 'मागे जा';
+  @Input() showModeToggle = false;
   @Input() hasPrev = false;
   @Input() hasNext = false;
   @Input() prevLabel = 'मागील';
@@ -102,8 +124,13 @@ export class ReaderToolbarComponent {
   @Output() nextClick = new EventEmitter<void>();
 
   readonly fontScale$ = this.themeService.fontScale$;
+  readonly readingMode$ = this.themeService.readingMode$;
 
   constructor(private themeService: ThemeService) {}
+
+  setMode(mode: ReadingMode): void {
+    this.themeService.setReadingMode(mode);
+  }
 
   decreaseFont(): void {
     this.themeService.decreaseFontScale();

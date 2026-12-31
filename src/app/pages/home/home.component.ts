@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SearchStateService } from 'src/app/services/search-state.service';
 
 interface Book {
   title: string;
@@ -67,6 +68,12 @@ export class HomeComponent {
 
   activeQuoteIndex = 0;
   isQuoteTransitioning = false;
+
+  constructor(private searchState: SearchStateService) {}
+
+  openGlobalSearch(query = ''): void {
+    this.searchState.open('all', query);
+  }
 
   get activeQuote(): ReflectionQuote {
     return this.quotes[this.activeQuoteIndex];

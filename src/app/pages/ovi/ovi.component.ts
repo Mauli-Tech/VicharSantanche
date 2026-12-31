@@ -4,6 +4,7 @@ import { Subscription } from 'rxjs';
 import { ChapterItem, DataService } from 'src/app/services/data.service';
 import { DatabaseService } from 'src/app/services/database.service';
 import { SeoService } from 'src/app/services/seo.service';
+import { ThemeService } from 'src/app/services/theme.service';
 import { SwipeFeedback } from 'src/app/shared/directives/swipe-nav.directive';
 
 function isOviStart(value: unknown): boolean {
@@ -28,6 +29,7 @@ function normalizeShlokNumber(value: unknown): string {
 export class OviComponent implements OnInit, OnDestroy {
   public adhyay_no = 0;
   public data: any[] = [];
+  public filteredData: any[] = [];
   public adhyay_name = '';
   public chapterMeta?: ChapterItem;
 
@@ -40,8 +42,11 @@ export class OviComponent implements OnInit, OnDestroy {
   public readonly loadingPlaceholders = [1, 2, 3];
   public swipeState: SwipeFeedback = { direction: null, progress: 0 };
   public toastMessage = '';
+  public searchQuery = '';
+  public readonly readingMode$ = this.themeService.readingMode$;
 
   private routeSub?: Subscription;
+  private querySub?: Subscription;
   private toastTimer?: ReturnType<typeof setTimeout>;
 
   constructor(
@@ -49,10 +54,18 @@ export class OviComponent implements OnInit, OnDestroy {
     private router: Router,
     private databaseService: DatabaseService,
     private dataService: DataService,
-    private seoService: SeoService
+    private seoService: SeoService,
+    private themeService: ThemeService
   ) {}
 
   ngOnInit(): void {
+    this.querySub = this.route.queryParams.subscribe((qp) => {
+      if (typeof qp['q'] === 'string') {
+        this.searchQuery = qp['q'];
+        this.updateFilteredData();
+      }
+    });
+
     this.routeSub = this.route.params.subscribe((params) => {
       const nextAdhyay = Number(params['adhyay_no']);
       if (Number.isFinite(nextAdhyay) && nextAdhyay > 0) {
@@ -62,10 +75,34 @@ export class OviComponent implements OnInit, OnDestroy {
         this.currentPage = 1;
         this.totalItems = 0;
         this.data = [];
+        this.filteredData = [];
         this.updateSeo();
         this.getData();
       }
     });
+  }
+
+  private updateFilteredData(): void {
+    const q = this.searchQuery.trim().toLowerCase();
+    if (!q) {
+      this.filteredData = this.data;
+      return;
+    }
+    this.filteredData = this.data.filter((item) =>
+      `${item?.ovi_no || ''} ${item?.ovi || ''} ${item?.ovi_arth || ''} ${item?.precedingShlok?.shlok || ''} ${item?.precedingShlok?.arth || ''}`
+        .toLowerCase()
+        .includes(q)
+    );
+  }
+
+  onSearchInput(event: Event): void {
+    this.searchQuery = (event.target as HTMLInputElement).value;
+    this.updateFilteredData();
+  }
+
+  clearSearch(): void {
+    this.searchQuery = '';
+    this.updateFilteredData();
   }
 
   private updateSeo(): void {
@@ -160,7 +197,7 @@ export class OviComponent implements OnInit, OnDestroy {
     }
   }
 
-  private showToast(message: string): void {
+  public showToast(message: string): void {
     this.toastMessage = message;
     if (this.toastTimer) {
       clearTimeout(this.toastTimer);
@@ -212,6 +249,7 @@ export class OviComponent implements OnInit, OnDestroy {
           ? shloksByNumber.get(normalizeShlokNumber(item.shlok_no))
           : undefined
       }));
+      this.updateFilteredData();
 
       if (this.data.some((item: any) => hasFollowingShlok(item) && !item.precedingShlok)) {
         this.loadError = 'काही ओव्यांसाठी संबंधित श्लोक उपलब्ध नाही.';
@@ -219,6 +257,7 @@ export class OviComponent implements OnInit, OnDestroy {
     } catch (error) {
       console.error(error);
       this.data = [];
+      this.filteredData = [];
       this.totalItems = 0;
       this.loadError = 'माहिती लोड करताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.';
     } finally {
@@ -244,6 +283,7 @@ export class OviComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.routeSub?.unsubscribe();
+    this.querySub?.unsubscribe();
     if (this.toastTimer) {
       clearTimeout(this.toastTimer);
     }

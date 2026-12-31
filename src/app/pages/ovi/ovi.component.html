@@ -1,14 +1,17 @@
 <app-header></app-header>
 <main
   class="container adhyay reader-stage"
+  [class.book-mode-active]="(readingMode$ | async) === 'book'"
   [attr.aria-busy]="isLoading"
   appSwipeNav
+  [swipeEnabled]="(readingMode$ | async) === 'scroll'"
   (swipePrev)="handlePrevNav()"
   (swipeNext)="handleNextNav()"
   (swipeFeedback)="onSwipeFeedback($event)">
   <app-reader-toolbar
     backLink="/dnyaneshwari"
     backLabel="सर्व अध्याय"
+    [showModeToggle]="true"
     [hasPrev]="hasPrevNav"
     [hasNext]="hasNextNav"
     [prevLabel]="prevNavLabel"
@@ -19,7 +22,13 @@
     (nextClick)="handleNextNav()">
   </app-reader-toolbar>
 
-  <div class="reader-hero-art" *ngIf="chapterMeta as meta" appTilt3d [tiltMax]="5" [tiltScale]="1.01">
+  <div
+    class="reader-hero-art"
+    [class.compact-book-hero]="(readingMode$ | async) === 'book'"
+    *ngIf="chapterMeta as meta"
+    appTilt3d
+    [tiltMax]="5"
+    [tiltScale]="1.01">
     <span class="card-glare" aria-hidden="true"></span>
     <img [src]="meta.image" [alt]="meta.label + ' - ' + meta.title" />
     <div class="reader-hero-overlay">
@@ -29,10 +38,6 @@
     </div>
   </div>
   <h1 class="heading" *ngIf="!chapterMeta">ज्ञानेश्वरी <br> {{adhyay_name}}</h1>
-
-  <p class="gesture-hint" *ngIf="!isLoading && data.length">
-    ← स्वाइप करा किंवा बाण की वापरा →
-  </p>
 
   <div class="reader-loading" *ngIf="isLoading && !data.length" role="status">
     <span class="visually-hidden">ओव्या लोड होत आहेत...</span>
@@ -49,32 +54,87 @@
   <p class="load-error" role="alert" *ngIf="loadError">{{loadError}}</p>
   <p class="reader-empty" *ngIf="!isLoading && !loadError && !data.length">या अध्यायात ओव्या उपलब्ध नाहीत.</p>
 
-  <!-- Ovi list (paginated) -->
-  <article
-    class="shlok-container verse-card"
-    *ngFor="let item of data; let i = index"
-    [style.animation-delay]="(i % 8) * 45 + 'ms'">
-    <div class="preceding-shlok" *ngIf="item?.precedingShlok as shlok">
-      <p class="shlok-label">श्लोक {{shlok.shlok_no}}</p>
-      <p class="shlok">{{shlok.shlok}}</p>
-      <p class="arth">श्लोकाचा अर्थ - {{shlok.arth}}</p>
+  <div class="reader-inline-search" *ngIf="!isLoading && data.length">
+    <div class="inline-search-input-wrap">
+      <span class="inline-search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        class="inline-search-input"
+        [value]="searchQuery"
+        (input)="onSearchInput($event)"
+        placeholder="या अध्यायातील ओवी, क्रमांक किंवा भावार्थ शोधा…"
+        aria-label="या अध्यायात ओवी शोधा" />
+      <button type="button" class="inline-search-clear" *ngIf="searchQuery" (click)="clearSearch()" aria-label="शोध पुसा">✕</button>
     </div>
-    <div class="ovi-section">
-      <div class="verse-meta">
-        <p class="ovi-label">ओवी {{item?.ovi_no}}</p>
-        <button type="button" class="copy-verse-btn" (click)="copyOvi(item)" aria-label="ओवी कॉपी करा" title="ओवी कॉपी करा">
-          कॉपी
-        </button>
-      </div>
-      <p class="ovi">{{item?.ovi}}</p>
-      <p class="arth">ओवीचा अर्थ - {{item?.ovi_arth}}</p>
-    </div>
-  </article>
+    <span class="search-match-count" *ngIf="searchQuery">
+      {{ filteredData.length }} / {{ data.length }} ओव्या
+    </span>
+  </div>
 
-  <!-- Pagination controls -->
+  <p class="reader-empty" *ngIf="!isLoading && data.length && searchQuery && !filteredData.length">
+    “{{ searchQuery }}” साठी या भागात ओव्या सापडल्या नाहीत.
+  </p>
+
+  <!-- Reusable Ovi Verse Template -->
+  <ng-template #oviVerseTpl let-item>
+    <div class="book-verse-item">
+      <div class="preceding-shlok" *ngIf="item?.precedingShlok as shlok">
+        <p class="shlok-label">श्लोक {{shlok.shlok_no}}</p>
+        <p class="shlok">{{shlok.shlok}}</p>
+        <p class="arth">श्लोकाचा अर्थ - {{shlok.arth}}</p>
+      </div>
+      <div class="ovi-section">
+        <div class="verse-meta">
+          <p class="ovi-label">ओवी {{item?.ovi_no}}</p>
+          <button type="button" class="copy-verse-btn" (click)="copyOvi(item)" aria-label="ओवी कॉपी करा" title="ओवी कॉपी करा">
+            कॉपी
+          </button>
+        </div>
+        <p class="ovi">{{item?.ovi}}</p>
+        <p class="arth">ओवीचा अर्थ - {{item?.ovi_arth}}</p>
+      </div>
+    </div>
+  </ng-template>
+
+  <!-- BOOK / GRANTH MODE -->
+  <app-book-reader
+    *ngIf="(readingMode$ | async) === 'book' && filteredData.length"
+    [items]="filteredData"
+    [itemsPerPage]="2"
+    bookTitle="श्री ज्ञानेश्वरी"
+    [chapterTitle]="chapterMeta ? (chapterMeta.label + ' • ' + chapterMeta.title) : adhyay_name"
+    [chapterTheme]="chapterMeta?.theme || ''"
+    [chapterImage]="chapterMeta?.image || ''"
+    verseUnitLabel="ओव्या"
+    [bookmarkKey]="'dnyaneshwari-' + adhyay_no + '-p' + currentPage"
+    [hasPrevChapter]="hasPrevNav"
+    [hasNextChapter]="hasNextNav"
+    [prevChapterLabel]="prevNavLabel || 'मागील'"
+    [nextChapterLabel]="nextNavLabel || 'पुढील'"
+    [itemTemplate]="oviVerseTpl"
+    (prevChapter)="handlePrevNav()"
+    (nextChapter)="handleNextNav()"
+    (bookmarkToast)="showToast($event)">
+  </app-book-reader>
+
+  <!-- SCROLL MODE -->
+  <ng-container *ngIf="(readingMode$ | async) === 'scroll'">
+    <p class="gesture-hint" *ngIf="!isLoading && filteredData.length">
+      ← स्वाइप करा किंवा बाण की वापरा →
+    </p>
+
+    <article
+      class="shlok-container verse-card"
+      *ngFor="let item of filteredData; let i = index"
+      [style.animation-delay]="(i % 8) * 45 + 'ms'">
+      <ng-container *ngTemplateOutlet="oviVerseTpl; context: { $implicit: item, index: i }"></ng-container>
+    </article>
+  </ng-container>
+
+  <!-- Server Batch Pagination controls (for chapters > 500 ovis) -->
   <div class="pagination" *ngIf="totalPages > 1">
     <button class="page-btn nav-btn" (click)="prevPage()" [disabled]="currentPage === 1">
-      &#8592; मागे
+      &#8592; मागील भाग
     </button>
 
     <ng-container *ngFor="let page of pageNumbers">
@@ -82,21 +142,21 @@
         class="page-btn"
         [class.active]="page === currentPage"
         (click)="goToPage(page)">
-        {{page}}
+        भाग {{page}}
       </button>
     </ng-container>
 
     <button class="page-btn nav-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
-      पुढे &#8594;
+      पुढील भाग &#8594;
     </button>
   </div>
 
   <div class="page-info" *ngIf="totalPages > 1">
-    पृष्ठ {{currentPage}} / {{totalPages}} &nbsp;|&nbsp;
-    एकूण ओव्या: {{data.length}}
+    भाग {{currentPage}} / {{totalPages}} &nbsp;|&nbsp;
+    या भागातील ओव्या: {{data.length}}
   </div>
 
-  <nav class="chapter-footer-nav" *ngIf="!isLoading && (hasPrevNav || hasNextNav)" aria-label="अध्याय नेव्हिगेशन">
+  <nav class="chapter-footer-nav" *ngIf="(readingMode$ | async) === 'scroll' && !isLoading && (hasPrevNav || hasNextNav)" aria-label="अध्याय नेव्हिगेशन">
     <button type="button" class="footer-nav-btn" [disabled]="!hasPrevNav" (click)="handlePrevNav()">
       ← {{ prevNavLabel || 'मागील' }}
     </button>

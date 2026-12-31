@@ -1,0 +1,124 @@
+<div
+  class="search-modal-backdrop"
+  *ngIf="isOpen"
+  (click)="onBackdropClick($event)"
+  role="dialog"
+  aria-modal="true"
+  aria-label="सर्व ग्रंथांमध्ये शोधा">
+  <div class="search-modal-panel">
+    <!-- Search Input Bar -->
+    <div class="search-input-row">
+      <span class="search-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input
+        #searchInput
+        type="search"
+        class="search-modal-input"
+        [value]="query"
+        (input)="onQueryInput($event)"
+        placeholder="अध्याय, श्लोक, ओवी, चौपाई किंवा शब्द शोधा… (उदा. कर्मयोग, भक्ती, राम)"
+        autocomplete="off" />
+      <button
+        type="button"
+        class="search-clear-btn"
+        *ngIf="hasQuery"
+        (click)="clearQuery()"
+        aria-label="शोध पुसा">
+        ✕
+      </button>
+      <button type="button" class="search-close-btn" (click)="close()" aria-label="बंद करा">
+        ESC
+      </button>
+    </div>
+
+    <!-- Grantha Scope Filter Pills -->
+    <div class="search-scope-bar" role="tablist" aria-label="ग्रंथ निवडा">
+      <button
+        type="button"
+        *ngFor="let item of scopes"
+        class="search-scope-pill"
+        [class.is-active]="scope === item.id"
+        (click)="setScope(item.id)"
+        role="tab"
+        [attr.aria-selected]="scope === item.id">
+        {{ item.label }}
+      </button>
+    </div>
+
+    <!-- Results Body -->
+    <div class="search-modal-body">
+      <!-- Empty state with suggested quick topics -->
+      <div class="search-empty-prompts" *ngIf="!hasQuery">
+        <p class="search-section-label">लोकप्रिय शोध विषय</p>
+        <div class="search-suggestion-chips">
+          <button
+            type="button"
+            class="suggestion-chip"
+            *ngFor="let term of quickSuggestions"
+            (click)="applySuggestion(term)">
+            {{ term }}
+          </button>
+        </div>
+        <p class="search-tip">
+          मराठी किंवा इंग्रजी (उदा. <em>bhakti, karma, 12, sundarkand</em>) मध्ये शोधा.
+        </p>
+      </div>
+
+      <!-- Matching Chapters & Kands -->
+      <div class="search-group" *ngIf="localResults.length">
+        <p class="search-section-label">अध्याय व काण्ड ({{ localResults.length }})</p>
+        <div class="search-local-grid">
+          <button
+            type="button"
+            class="search-local-card"
+            *ngFor="let item of localResults"
+            (click)="openResult(item.route)">
+            <img [src]="item.image" [alt]="item.title" loading="lazy" />
+            <div class="search-local-meta">
+              <span class="search-badge" [attr.data-source]="item.source">{{ item.badge }}</span>
+              <strong>{{ item.title }}</strong>
+              <span>{{ item.subtitle }}</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Verse Search Loading -->
+      <div class="search-loading-row" *ngIf="isSearchingVerses" role="status">
+        <span class="search-spinner" aria-hidden="true"></span>
+        <span>श्लोक, ओव्या व चौपायांमध्ये शोध सुरू आहे…</span>
+      </div>
+
+      <p class="load-error" *ngIf="searchError" role="alert">{{ searchError }}</p>
+
+      <!-- Live Matching Shloks / Ovis / Sopans / Chaupais -->
+      <div class="search-group" *ngIf="verseResults.length">
+        <p class="search-section-label">श्लोक, ओव्या, सोपान व चौपाया ({{ verseResults.length }})</p>
+        <div class="search-verse-list">
+          <button
+            type="button"
+            class="search-verse-row"
+            *ngFor="let item of verseResults"
+            (click)="openResult(item.route, item.queryParams)">
+            <div class="search-verse-head">
+              <span class="search-badge" [attr.data-source]="item.source">{{ item.title }}</span>
+              <span class="search-verse-sub">{{ item.subtitle }}</span>
+            </div>
+            <p class="search-verse-text">{{ truncate(item.text, 150) }}</p>
+            <p class="search-verse-meaning" *ngIf="item.meaning">{{ truncate(item.meaning, 140) }}</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- No Matches -->
+      <div class="search-no-results" *ngIf="hasQuery && !isSearchingVerses && !hasAnyResults && !searchError">
+        <p><strong>“{{ query }}”</strong> साठी कोणतेही परिणाम सापडले नाहीत.</p>
+        <span>कृपया दुसरा मराठी शब्द किंवा अध्याय क्रमांक (उदा. १२, भक्तियोग, राम) वापरून पहा.</span>
+      </div>
+    </div>
+  </div>
+</div>

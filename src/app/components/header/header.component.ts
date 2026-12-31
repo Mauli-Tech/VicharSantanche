@@ -1,4 +1,5 @@
 import { Component, NgZone, OnDestroy, OnInit } from '@angular/core';
+import { SearchStateService } from 'src/app/services/search-state.service';
 import { ThemeService } from 'src/app/services/theme.service';
 
 @Component({
@@ -13,7 +14,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   private boundScroll = () => this.onScroll();
 
-  constructor(private themeService: ThemeService, private ngZone: NgZone) {}
+  constructor(
+    private themeService: ThemeService,
+    private searchState: SearchStateService,
+    private ngZone: NgZone
+  ) {}
 
   ngOnInit(): void {
     this.ngZone.runOutsideAngular(() => {
@@ -41,6 +46,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   toggleTheme(): void {
     this.themeService.toggleDarkMode();
+  }
+
+  openSearch(): void {
+    this.closeNavbar();
+    this.searchState.open('all');
   }
 
   ngOnDestroy(): void {

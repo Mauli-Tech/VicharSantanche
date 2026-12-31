@@ -21,6 +21,8 @@ import { SwipeNavDirective } from './shared/directives/swipe-nav.directive';
 import { SacredCanvasComponent } from './shared/components/sacred-canvas/sacred-canvas.component';
 import { ReadingControlsComponent } from './shared/components/reading-controls/reading-controls.component';
 import { ReaderToolbarComponent } from './shared/components/reader-toolbar/reader-toolbar.component';
+import { BookReaderComponent } from './shared/components/book-reader/book-reader.component';
+import { SearchModalComponent } from './shared/components/search-modal/search-modal.component';
 
 @NgModule({
   declarations: [
@@ -41,7 +43,9 @@ import { ReaderToolbarComponent } from './shared/components/reader-toolbar/reade
     SwipeNavDirective,
     SacredCanvasComponent,
     ReadingControlsComponent,
-    ReaderToolbarComponent
+    ReaderToolbarComponent,
+    BookReaderComponent,
+    SearchModalComponent
   ],
   imports: [
     BrowserModule,

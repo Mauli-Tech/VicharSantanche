@@ -20,10 +20,31 @@
     </div>
   </section>
 
+  <div class="inline-search-bar" appReveal revealVariant="up">
+    <div class="inline-search-input-wrap">
+      <span class="inline-search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        class="inline-search-input"
+        [value]="searchQuery"
+        (input)="onSearchInput($event)"
+        placeholder="ज्ञानेश्वरी अध्याय शोधा… (उदा. पसायदान, ध्यान, १८)"
+        aria-label="ज्ञानेश्वरी अध्याय शोधा" />
+      <button type="button" class="inline-search-clear" *ngIf="searchQuery" (click)="clearSearch()" aria-label="शोध पुसा">✕</button>
+    </div>
+    <button type="button" class="inline-verse-search-btn" (click)="searchInDnyaneshwariOvis()">
+      सर्व ओव्यांमध्ये शोधा →
+    </button>
+  </div>
+
+  <p class="reader-empty" *ngIf="!filteredChapters.length">
+    “{{ searchQuery }}” शी जुळणारा अध्याय सापडला नाही. ओव्यांमध्ये शोधण्यासाठी वरील बटणावर क्लिक करा.
+  </p>
+
   <section class="chapter-grid" aria-label="श्री ज्ञानेश्वरीचे अठरा अध्याय">
     <a
       class="chapter-card"
-      *ngFor="let chapter of chapters; let i = index"
+      *ngFor="let chapter of filteredChapters; let i = index"
       [routerLink]="['/dnyaneshwari/adhyay', chapter.no]"
       appTilt3d
       [tiltMax]="10"
